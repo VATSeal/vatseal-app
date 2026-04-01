@@ -1,0 +1,18 @@
+{% extends 'shared/_skeleton.html' %}
+{% block layouts_css %}
+    {% assets "_no_nav_left_layout_css" %}
+    <link rel="stylesheet" type="text/css" href="{{ ASSET_URL }}" data-asset-bundle-id="_no_nav_left_layout_css"/>
+    {% endassets %}
+{% endblock %}
+{% block header %}
+<header id="page_top">
+    <div class="header-items-wrapper">
+        <a href="{{ url_for('main.home') }}" class="logo_top_menu">
+            <img src="{{ url_for('static', filename='img/cockpit-logotype-white.svg') }}" width="150"  alt="logo">
+        </a>
+        {% include 'shared/partials/header_common_parts.html'%}
+    </div>
+</header>
+{% endblock %}
+{% block content %}{% endblock %}
+{% block page_js_bottom %}{% endblock %}

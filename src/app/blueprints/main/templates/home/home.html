@@ -1,0 +1,18 @@
+{% extends 'shared/_nav_left_layout.html' %}
+{% block app_zone %}
+    <h1 class="breadcrumb">
+        <span>Accueil</span>
+    </h1>
+    <div class="app_row">
+        <div class="card">
+            <div class="card-content">
+                <p>Bienvenue sur l'application.</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block page_js_bottom %}
+<script type="text/javascript">
+    setActiveMenu("menu_link_home");
+</script>
+{% endblock %}

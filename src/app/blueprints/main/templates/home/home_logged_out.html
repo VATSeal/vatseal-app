@@ -1,0 +1,20 @@
+{% extends 'shared/_no_nav_left_layout.html' %}
+{% import "macros/assets_macros.html" as assets_macros %}
+{% block page_css %}
+    {{ assets_macros.css_bundle("main_home_not_logged_css_bundle" ) }}
+{% endblock %}
+{% block content %}
+<div id="main-content">
+    <div class="card main_homecard">
+        <div class="card-title">
+            <h2>Bienvenue !</h2>
+        </div>
+        <div class="card-content">
+            <p>
+               La connexion necessite un compte specifique a l'application et l'attribution de roles adequats.
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

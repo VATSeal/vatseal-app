@@ -1,0 +1,11 @@
+{% macro css_bundle(bundle_identifier) %}
+    {% assets bundle_identifier %}
+    <link rel="stylesheet" type="text/css" href="{{ ASSET_URL }}" data-asset-bundle-id="{{ bundle_identifier }}"/>
+    {% endassets %}
+{% endmacro %}
+
+{% macro js_bundle(bundle_identifier) %}
+    {% assets bundle_identifier %}
+    <script src="{{ ASSET_URL }}" data-asset-bundle-id="{{ bundle_identifier }}"></script>
+    {% endassets %}
+{% endmacro %}

@@ -1,0 +1,30 @@
+.error_display_wrapper{
+    width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.exception_icon{
+    font-size:160px;
+    font-family: var(--font-family-material-icons);
+    height: 60px;
+    display: block;
+    position: relative;
+}
+.exception_icon::before{
+    content: '\e49b';
+
+}
+.error_icon{
+    font-size:160px;
+}
+
+.code_block{
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    padding: 10px;
+    border-radius: var(--standard-box-border-radius);
+    background-color: var(--color-background-popup);
+    font-size: 14px;
+}

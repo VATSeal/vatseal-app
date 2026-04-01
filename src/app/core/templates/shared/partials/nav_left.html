@@ -1,0 +1,41 @@
+<nav class="nav_left">
+    <a href="{{ url_for('main.home') }}" class="logo_top_menu">
+        <img src="{{ url_for('static', filename='img/cockpit-logotype-white.svg') }}" width="150"  alt="logo">
+        <span id="left_nav_logo_text">App</span>
+    </a>
+    <div class="menus-wrapper">
+        <div class="menu">
+            <a href="{{ url_for('main.home')}}" class="menu_title" id="menu_link_home">
+                <span class="material-icon-home menu_icon"></span>
+                <span>Accueil</span>
+            </a>
+        </div>
+
+        {% if(has_role(RoleRefs.ADMIN)) %}
+        <div class="menu">
+            <a href="javascript:;" class="menu_title with_submenus" id="menu_link_admin">
+                <span class="material-icon-settings menu_icon "></span>
+                <span>Administration</span>
+            </a>
+            <div class="sub_menu">
+
+                <div class="menu">
+                    <a href="{{ url_for('admin.users_home') }}" class="menu_title" id="menu_link_app_users">
+                        <span>Utilisateurs</span>
+                    </a>
+                </div>
+                <div class="menu">
+                    <a href="{{ url_for('admin.global_history') }}" class="menu_title" id="menu_link_actions_logs">
+                        <span>Historique des actions</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    {% endif %}
+
+    </div>
+    <div class="app_env_display_value">
+        {{ get_config_val(ConfigKey.ENV_DISPLAY_VALUE) | safe }}
+    </div>
+</nav>

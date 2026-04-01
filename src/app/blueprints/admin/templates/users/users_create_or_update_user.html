@@ -1,0 +1,143 @@
+{% extends 'shared/_nav_left_layout.html' %}
+{% import "macros/assets_macros.html" as assets_macros %}
+{% block page_css %}
+    <!-- CSS de la Page -->
+    {{ assets_macros.css_bundle("user_create_or_update_css_bundle") }}
+{% endblock %}
+{% block page_js_top %}
+    <!-- JS de la Page -->
+    {{ assets_macros.js_bundle("user_create_or_update_js_bundle") }}
+{% endblock %}
+{% block app_zone %}
+    <h1 class="breadcrumb">
+        <a href="#">
+            <span>Administration</span>
+        </a>
+        <span class="icon-right-dir fcadvblue"></span>
+        <a href="{{ url_for('admin.users_home') }}">
+            <span>Utilisateurs</span>
+        </a>
+        <span class="icon-right-dir fcadvblue"></span>
+
+        <!-- Partie dépendant du cas Create or Edit -->
+
+        <span style="color:var(--color-savee-blue-lighter)">
+            {% if pageVars.mode == ProcessingMode.UPDATE %}
+                <span>Edition d'un utilisateur</span>
+            {% else %}
+                <span>Création d'un utilisateur</span>
+            {% endif %}
+        </span>
+
+    </h1>
+    <div class="page_action_buttons">
+        <button class="button_blue" id="main_action_button" data-action='{{ pageVars.action }}' disabled>                            
+            <span>{{ pageVars.button_submit_text | safe }}</span>
+        </button>
+    </div>
+    <!-- INFOS GENERALES -->
+    <div class="app_row">
+
+        <div class="card">
+            <div class="card-title">
+                <h2>{{ pageVars.card_title | safe }}</h2>
+            </div>
+            <div class="card-content">
+                {% if pageVars.mode == ProcessingMode.UPDATE %}
+                <p class="dates_infos">
+                    <span class="font_size_14 italic  fw300">Créé le {{ pageVars.user.created_at|format_datetime('fr_with_time', ' à ') }}</span>
+                    <span class="font_size_14 italic  fw300">, dernière mise à jour le {{ pageVars.user.updated_at|format_datetime('fr_with_time', ' à ') }}</span>
+                </p>
+                {% endif %}
+                <form action="" method="POST" id="form" data-mode="{{ pageVars.mode }}" class="form_fields_wrapper flex_col" data-action="{{ pageVars.action }}">
+
+                    <div class="form_row">
+                        <span id="user_id" data-raw-value="{{ pageVars.user.id }}"></span>
+                        <label for="email" class="label_field_display_name">EMAIL*</label>
+                        <span class="help-icon" 
+                        data-help_id="help_admin_user_email"
+                        data-tooltip_position="top-right"
+                        hx-get="{{ url_for('api.help_tooltip', tooltip_tag = 'help_admin_user_email') }}" 
+                        hx-trigger="mouseenter once" 
+                        hx-target="#tooltip"
+                        hx-swap="innerHTML"
+                        ></span><br>
+                        {% set email_field_disabled_status = "disabled" if pageVars.mode == ProcessingMode.UPDATE else "" %}
+                        <input type="text" name="email" id="email" value="{{ pageVars.user.email }}" {{ email_field_disabled_status }}>
+                    </div>
+
+                    <div class="form_row">
+                        <label for="lastname" class="label_field_display_name">NOM</label>
+                        <br>
+                        <input type="text" name="user_lastname" id="lastname" class="uppercase" data-initialvalue="{{ pageVars.user.lastname }}" value="{{ pageVars.user.lastname }}">
+                    </div>
+                    <div class="form_row">
+                        <label for="firstname" class="label_field_display_name">PRÉNOM</label>
+                        <br>
+                        <input type="text" name="user_fisrtname" id="firstname" data-initialvalue="{{ pageVars.user.firstname }}" value="{{ pageVars.user.firstname }}">
+                    </div>
+                    <div class="form_row">
+                        <label for="password" class="label_field_display_name">MOT DE PASSE **</label>
+                        <span class="help-icon" 
+                        data-help_id="help_admin_user_password"
+                        data-tooltip_position="top-right"
+                        hx-get="{{ url_for('api.help_tooltip', tooltip_tag = 'help_admin_user_password') }}" 
+                        hx-trigger="mouseenter once" 
+                        hx-target="#tooltip"
+                        hx-swap="innerHTML"
+                        ></span>
+                        <br>
+                        {% set disabled_password = "disabled" if pageVars.user.roles is not none and RoleRefs.NIAGARA_HYPERVISOR_API_USER in pageVars.user.roles else "" %}
+                        <input type="password" name="user_password" id="password" data-initialvalue="" 
+                        value="" 
+                        placeholder="{{ pageVars.password_placeholder }}"
+                        {{ disabled_password }}>
+                    </div>
+
+                    <div class="role_editor form_row">
+                        <label for="" class="label_field_display_name">RÔLES</label>
+                        <table class="table-with-selectable-full-lines no_hover_animation" id="assigned_roles">
+                            <thead>
+                                <th></th>
+                                <th>NOM DU RÔLE</th>
+                            </thead>
+                            <tbody>
+                                {% for role in pageVars.roles_referential %}
+                                {% set icon_class = "icon-check-empty" %}
+                                {% if pageVars.user.roles is not none %}
+                                    {% set icon_class = "icon-check" if role.tag in  pageVars.user.roles else "icon-check-empty" %}
+                                {% endif %}
+                                {% set editable = "true" if (role.tag != RoleRefs.ADMIN and role.tag != RoleRefs.NIAGARA_HYPERVISOR_API_USER) else "false" %}
+                                <tr data-role="{{ role.tag }}" data-editable="{{ editable }}">
+                                    <td>
+                                        {% set role_selected_value = "false" %}
+                                        {% if pageVars.user.roles is not none %}
+                                            {% set role_selected_value = 'true' if role.tag in  pageVars.user.roles else 'false' %}
+                                        {% endif %}                                            
+                                        <span class="{{ icon_class }} check font_size_16 role_{{ role.tag }}"  data-custom_type="custom_checkbox" data-raw-value="{{ role.tag }}" data-initial_selected="{{ role_selected_value }}" data-selected="{{ role_selected_value }}"></span>
+                                    </td>
+                                    <td title="{{ role.description }}">
+                                        <span data-fieldname="tag" data-raw-value="{{ role.tag}}"></span>
+                                        <span data-raw-value="{{ role.name }}">
+                                            {{ role.name }}
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+                            </tbody>
+                        </table>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    
+    </div>
+
+{% endblock %}
+{% block page_js_bottom %}
+<script type="text/javascript">
+    setActiveMenu("menu_link_app_users");
+</script>
+{% endblock %}

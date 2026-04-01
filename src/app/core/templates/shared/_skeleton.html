@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!---------------------------------------------------------   FONT PRELOADING --------------------------------------------------------------->
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!-- Inter font preload : -->
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-100.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-200.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-300.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-regular.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-500.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-700.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-800.woff2') }}" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Inter/inter-v13-latin-900.woff2') }}" as="font" crossorigin="anonymous" />
+
+    <!-- Material Icons Font preload -->
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-regular.woff2') }}" as="font" crossorigin="anonymous" />
+
+    <title>{{ title }}</title>
+    <meta name="description"  content="{% block meta_description %}Flask Boilerplate Application{% endblock meta_description %}">
+    
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!---------------------------------------------------------   CSS STYLESHEETS  -------------------------------------------------------------->
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!-- BEGIN : Common CSS -->
+    {% assets "common_packed_css" %}
+    <link rel="stylesheet" type="text/css" href="{{ ASSET_URL }}" data-asset-bundle-id="common_packed_css"/>
+    {% endassets %}
+    <!-- END : Common CSS -->
+
+    <!-- BEGIN : Layouts CSS -->
+    {% block layouts_css %}{% endblock %}
+    <!-- END : Layouts CSS -->
+
+    <!-- BEGIN : Page Specific CSS -->
+    {% block page_css %}{% endblock %}
+    <!-- END : Page Specific CSS -->
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!-------------------------------------------------------------   JAVASCRIPTS  -------------------------------------------------------------->
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!-- BEGIN : Common JS Scripts -->
+    {% assets "common_packed_js" %}
+    <script type="text/javascript" src="{{ ASSET_URL }}" data-asset-bundle-id="common_js_scripts"></script>
+    {% endassets %}
+    <!-- END : Common JS Scripts -->
+
+    <!-- BEGIN :Page Specific JS Scripts -->
+    {% block page_js_top %}{% endblock %}
+    <!-- END : Page Specific JS Scripts -->
+     
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <!-------------------------------------------------------------   ICONS  -------------------------------------------------------------------->
+    <!------------------------------------------------------------------------------------------------------------------------------------------->
+    <link rel="icon" href="{{ url_for('static', filename='favicons/cockpit-favicon.svg') }}" sizes="32x32" />
+    <link rel="icon" href="{{ url_for('static', filename='favicons/cockpit-favicon.svg') }}" sizes="192x192" />
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicons/cockpit-favicon.svg') }}" />
+    <meta name="msapplication-TileImage" content="{{ url_for('static', filename='favicons/cockpit-favicon.svg') }}" />
+
+</head>
+<body>
+    {% block header %}{% endblock %}
+    {% block content %}{% endblock %}
+    {% block page_js_bottom %}{% endblock %}
+</body>
+</html>

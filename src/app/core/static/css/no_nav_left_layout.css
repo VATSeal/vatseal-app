@@ -1,0 +1,22 @@
+
+header{
+    border-bottom:1px solid #E9E8EC;
+    /*box-shadow: 0 4px 6px -3px gray;*/
+}
+header .header-items-wrapper{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 1200px;
+    margin: auto;
+}
+
+#main-content{
+    padding:30px;
+    display: flex;
+    flex-direction: row;
+}

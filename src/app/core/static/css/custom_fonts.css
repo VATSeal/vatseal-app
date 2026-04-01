@@ -1,0 +1,340 @@
+/* inter-100 - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-100.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-100.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-100.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-100.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-100.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-100.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-200 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 200;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-200.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-200.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-200.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-200.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-200.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-200.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-300 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-300.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-300.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-300.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-300.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-300.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-300.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-regular - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-regular.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-regular.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-regular.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-regular.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-regular.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-500 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-500.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-500.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-500.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-500.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-500.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-500.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-600 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-600.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-600.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-600.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-600.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-600.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-600.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-700 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-700.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-700.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-700.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-700.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-700.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-700.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-800 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-800.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-800.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-800.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-800.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-800.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-800.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+  /* inter-900 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 900;
+    src: url('/common-static/fonts/Inter/inter-v13-latin-900.eot'); /* IE9 Compat Modes */
+    src: url('/common-static/fonts/Inter/inter-v13-latin-900.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+         url('/common-static/fonts/Inter/inter-v13-latin-900.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-900.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-900.ttf') format('truetype'), /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+         url('/common-static/fonts/Inter/inter-v13-latin-900.svg#Inter') format('svg'); /* Legacy iOS */
+  }
+
+
+
+/*  MATERIEL   */
+/* material-symbols-outlined-100 - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 100;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-100.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* material-symbols-outlined-200 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 200;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-200.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* material-symbols-outlined-300 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 300;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-300.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* material-symbols-outlined-regular - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* material-symbols-outlined-500 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 500;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* material-symbols-outlined-600 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 600;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  /* material-symbols-outlined-700 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 700;
+    src: url('/common-static/fonts/Material-Symbols-Outlined/material-symbols-outlined-v138-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+.material-symbols-outlined {
+    font-family: var(--font-family-material-icons);
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+}
+
+[class^="material-icon-"]::before, [class*=" material-icon-"]::before{
+    font-family: var(--font-family-material-icons);
+    font-style: normal;
+    font-weight: normal;
+    display: inline-block;
+    text-decoration: inherit;
+    width: 1em;
+    margin-right: 0.2em;
+    text-align: center;
+    /* opacity: .8; */
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1em;
+    margin-left: 0.2em;
+    /* font-size: 120%; */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    vertical-align: middle;
+    /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3);*/
+}
+
+.material-icon-login:before{
+    content: "\ea77";
+    font-size: 16px;
+}
+
+.material-icon-users:before{
+    content: "\f233";
+}
+.material-icon-home:before{
+    content: "\e88a";
+}
+.material-icon-os-follow:before{
+    content: "\e7e6";
+}
+.material-icon-pdl::before{
+    content: "\e69f";
+}
+.material-icon-settings::before{
+    content: '\e8b8';
+}
+.material-icon-add-member::before{
+    content: '\e7f0';
+}
+.material-icon-save-people::before{
+    content: '\f565';
+}
+.material-icon-search-error::before{
+  content: '\ea76';
+}
+.material-icon-shield-lock::before{
+  content: '\f686';
+}
+.material-icon-shield-lock-side::before{
+  content: '\f592';
+}
+.material-icon-cancel::before{
+  content: '\e5cd';
+}
+.material-icon-check-lines::before{
+  content: '\f7f2';
+}
+.material-icon-edit-square::before{
+  content: '\f88d';
+}
+.material-icon-new-label::before{
+  content: '\e609';
+}
+.material-icon-plus::before{
+  content: '\e145';
+}
+.material-icon-check::before{
+  content: '\e876';
+}
+.material-icon-shield-timer::before{
+  content: '\ebef';
+}
+.material-icon-checkbox-empty::before{
+  content: '\e835';
+}
+.material-icon-checkbox-checked::before{
+  content: '\e834';
+}
+.material-icon-trash-cross::before{
+  content: '\e92b';
+}
+.material-icon-download::before{
+  content: '\f090';
+}
+.material-icon-note-add::before{
+  content: '\e89c';
+}
+.material-icon-file-open::before{
+  content: '\eaf3';
+}
+.material-icon-attach-file-add::before{
+  content: '\f841';
+}
+.material-icon-link::before{
+  content: '\e157';
+}
+.material-icon-clipboard::before{
+  content: '\e14d';
+}
+.material-icon-label::before{
+  content: '\e892';
+}
+.material-icon-cloud::before{
+  content: '\e2bd';
+}
+.material-icon-attach-file::before{
+  content: '\e226';
+}
+.material-icon-open-losange::before{
+  content: '\f4b7';
+}
+.material-icon-info::before{
+  content: '\e88e';
+}
+.material-icon-folder-topic::before{
+  content: '\f1c8';
+}
+.material-icon-price-tag::before{
+  content: '\f05b';
+}
+.material-icon-hashtag::before{
+  content: '\e9ef';
+}
+.material-icon-viewlist::before{
+  content: '\e8ef';
+}
+.material-icon-floppy::before{
+  content: '\e161';
+}
+.material-icon-next-plan::before{
+  content: '\ef5d';
+}
+.material-icon-next-download::before{
+  content: '\ea0c';
+}
+.material-icon-dot-on-circle::before{
+  content: '\f72f';
+}
+.material-icon-directory-sync::before{
+  content: '\e394';
+}
+.material-icon-delete::before{
+  content: '\e872';
+}

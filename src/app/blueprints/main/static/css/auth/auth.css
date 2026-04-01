@@ -1,0 +1,64 @@
+
+.login_card{
+  width: 50%;
+}
+
+.hidden_when_logged_ok{
+  margin-top: 20px;
+}
+
+
+h3{
+  margin-top: 0;
+}
+
+#login_form{
+  gap: 20px;
+  width: 35%;
+  margin: 0 auto;
+  margin-top: 10px;
+}
+
+.field_wrapper input, .connect_btn{
+  width: 100%;
+}
+
+.vertical_divider{
+  border-left: 1px solid #000;
+  margin-left: 20px;
+  width: 1px;
+  min-height: 3rem;
+  margin-right: 20px;
+}
+
+
+.login_result_message.inform_message{
+  padding: 20px;
+  border-radius: 0.25rem;
+}
+
+.login_result_message.inform_message.inform_message_error{
+  background-color: rgb(248, 216, 216);
+  border: 1px solid rgb(233, 161, 161);
+  color: rgb(224, 103, 103);
+}
+
+.login_result_message.inform_message.inform_message_ok {
+  background-color: rgb(194, 253, 231);
+  border: 1px solid rgb(132, 223, 170);
+  color: rgb(37, 167, 119);
+}
+
+.login_result_message.inform_message.inform_message_info{
+  background-color: rgb(199, 231, 254);
+  border: 1px solid rgb(103, 192, 255);
+  color: rgb(78, 163, 209);
+}
+
+
+.logout_card{
+  min-width: 600px;
+}
+.logout_card p{
+  text-align: center;
+}

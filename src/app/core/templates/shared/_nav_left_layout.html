@@ -1,0 +1,19 @@
+{% extends 'shared/_skeleton.html' %}
+{% block layouts_css %}
+    {% assets "_nav_left_layout_css"%}
+    <link rel="stylesheet" type="text/css" href="{{ ASSET_URL }}" data-asset-bundle-id="_nav_left_layout_css_scripts"/>
+    {% endassets %}
+{% endblock %}
+{% block content %}
+    <div class="main-content-with-nav-left" id="page_top">
+        {% include 'shared/partials/nav_left.html' %}
+        <div class="right_pane">
+            <header id="header">
+                {% include 'shared/partials/header_common_parts.html'%}
+            </header>
+            <div class="app_zone">
+                {% block app_zone %}{% endblock %}
+            </div>
+        </div>
+    </div>    
+{% endblock %}

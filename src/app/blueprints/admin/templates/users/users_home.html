@@ -1,0 +1,110 @@
+{% extends 'shared/_nav_left_layout.html' %}
+{% import "macros/assets_macros.html" as assets_macros %}
+{% block page_css %}
+    <!-- CSS de la Page -->
+    {{ assets_macros.css_bundle("users_home_css_bundle") }}
+{% endblock %}
+{% block page_js_top %}
+    <!-- JS de la Page -->
+    {{ assets_macros.js_bundle("users_home_js_bundle") }}
+{% endblock %}
+
+{% block app_zone %}
+    <h1 class="breadcrumb">
+        <a href="#">
+            <span>Administration</span>
+        </a>
+        <span class="icon-right-dir fcadvblue"></span>
+        <span style="color:var(--color-savee-blue-lighter)">Utilisateurs</span>
+
+    </h1>
+    <div class="page_action_buttons">
+        <a href="{{ url_for('admin.users_create_user') }}" class="button_blue">
+            <span class="icon-user-plus"></span>
+            <span>Ajouter un utilisateur</span>
+        </a>
+    </div>
+    <!-- LISTE UTILISATEURS -->
+    <div class="app_row">
+
+        <div class="card">
+            <div class="card-title">
+                <h2>Liste des utilisateurs</h2>
+            </div>
+            <div class="card-content">
+                <p>
+                    Seuls les utilisateurs déclarés ici ont accès à l'application.
+                </p>
+
+                <br>
+                {% if pageVars.users and pageVars.users|length > 0 %}
+                    <span class="table_scroll_bottom_link scroll_trigger" id="scroll_page_bottom" title="Descendre en bas de page" data-scroll_type="bottom" data-scroll_target="#users_table"></span>
+                    <table id="users_table">
+                        <thead>
+                            <tr>
+                                <th data-field_code="id">ID*</th>
+                                <th data-field_code="email">Email</th>
+                                <th data-field_code="lastname">Nom</th>
+                                <th data-field_code="firstname">Prénom</th>
+                                <th data-field_code="roles">Rôles</th>
+                                <th data-field_code="created_at" style="width:160px;">Créé le</th>
+                                <th data-field_code="updated_at" style="width:160px;">Modifié le</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for user in pageVars.users %}
+                            <tr>
+                                <td>
+                                    <span class="font_weight_600" data-raw-value="{{ user.id }}">{{ user.id }}</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('admin.users_update_user', user_id = user.id )}}" title="Modifier l'utilisateur [{{ user.email }}]">
+                                        <span class="font_weight_600" data-raw-value="{{ user.email }}">{{ user.email }}</span>
+                                    </a>
+                                </td>
+                                <td>
+                                    <span data-raw-value="{{ user.lastname }}">{{ user.lastname }}</span>
+                                </td>
+                                <td>
+                                    <span data-raw-value="{{ user.firstname }}">{{ user.firstname }}</span>
+                                </td>
+                                <td>
+                                    {% if user.roles %}
+                                        <span data-raw-value="{{ user.roles_with_display_names | join_dict_property('role_display_name') }}">
+                                            {{ user.roles_with_display_names | join_dict_property("role_display_name") }}
+                                        </span>
+                                    {% else %}
+                                        <span data-raw-value="Aucun">Aucun</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span data-raw-value="{{ user.created_at }}">{{ user.created_at | format_datetime('fr_with_time', ' à ') }}</span>
+                                </td>
+                                <td>
+                                    <span data-raw-value="{{ user.updated_at }}">{{ user.updated_at | format_datetime('fr_with_time', ' à ') }}</span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <span class="table_scroll_top_link scroll_trigger" id="scroll_page_top" data-scroll_type="top" data-scroll_target="#page_top" title="Remonter en haut de page"></span>
+                    <p>
+                        <span class="italic">(*: Clé unique)</span>
+                    </p>
+                {% else %}
+                    <p>
+                        Aucun utilisateur à afficher.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    
+    </div>
+
+
+{% endblock %}
+{% block page_js_bottom %}
+<script type="text/javascript">
+    setActiveMenu("menu_link_app_users");
+</script>
+{% endblock %}

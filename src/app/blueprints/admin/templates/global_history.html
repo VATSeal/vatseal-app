@@ -1,0 +1,90 @@
+{% extends 'shared/_nav_left_layout.html' %}
+{% import "macros/assets_macros.html" as assets_macros %}
+{% block page_css %}
+    {{ assets_macros.css_bundle("global_history_css_bundle") }}
+{% endblock %}
+{% block page_js_top %}
+    {{ assets_macros.js_bundle("global_history_js_bundle") }}
+{% endblock %}
+{% block app_zone %}
+    <h1 class="breadcrumb">
+        <a href="#">
+            <span>Administration</span>
+        </a>
+        <span class="icon-right-dir fcadvblue"></span>
+        <span style="color:var(--color-savee-blue-lighter)">Historique</span>
+
+    </h1>
+    <!-- INFOS GENERALES -->
+    <div class="app_row">
+        <div class="card">
+            <div class="card-title">
+                <h2 class="no_padding_bottom">Historique global des modifications</h2>
+            </div>
+        </div>
+    </div>
+    <div class="app_row">
+        <div class="card">
+            <div class="card-content" id="logs_history">
+                <p>
+                    Attention : Toutes les actions ne sont pas forcément historisées en base.
+                </p>
+                {% if pageVars.logs and pageVars.logs|length > 0 %}
+                    <span class="table_scroll_bottom_link scroll_trigger" id="scroll_page_bottom" title="Descendre en bas de page" data-scroll_type="bottom" data-scroll_target="#logs_history"></span>
+                    <table id="logs_table">
+                        <thead>
+                            <tr>
+                                <th data-field_code="created_at" style="width:140px;">Date</th>
+                                <th data-field_code="user_displayed_name">Utilisateur</th>
+                                <th data-field_code="action" style="width:40px;">Action</th>
+                                <th data-field_code="details">Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for log in pageVars.logs %}
+                            <tr>
+                                <td><span data-raw-value="{{ log.created_at }}">{{ log.created_at | format_datetime('fr_with_time', ' à ') }}</span></td>
+                                <td><span class="nowrap color_vivid_blue font_weight_700" data-raw-value="{{ log.user_displayed_name }}">{{ log.user_displayed_name }}</span></td>
+                                <td><span data-raw-value="{{ log.action }}">{{ log.details.action }}</span></td>
+                                <td class="history_details">
+                                    {% if log.details.action == ActionLogDetailsType.DELETE_TABLE_ROW %}
+                                        <span class="font_weight_700">Données supprimées de la table <span class="color_vivid_blue">{{ log.details.target_table }}</span>:</span><br>
+                                        <span class="inline_json">{{ log.details.deleted_data }}</span>
+                                    {% elif log.details.action == ActionLogDetailsType.CREATE_TABLE_ROW %}
+                                        <span class="font_weight_700">Données créées dans la table <span class="color_vivid_blue">{{ log.details.target_table }}</span>:</span><br>
+                                        <span class="inline_json">{{ log.details.created_data }}</span>
+                                    {% elif log.details.action == ActionLogDetailsType.UPDATE_TABLE_ROW %}
+                                        <span class="font_weight_700">Données mises à jour dans la table <span class="color_vivid_blue">{{ log.details.target_table }}</span>:</span><br>
+                                        <span class="inline_json">{{ log.details.updated_data }}</span>
+                                    {% elif log.details.action == ActionLogDetailsType.CREATE_BULK_TABLE_ROWS %}
+                                        <span class="font_weight_700">Données créées dans la table <span class="color_vivid_blue">{{ log.details.target_table }}</span>:</span><br>
+                                        <span class="inline_json">{{ log.details.created_data }}</span>
+                                    {% else  %}
+                                        <span class="inline_json">{{ log.details.data }}</span>                                        
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <span class="table_scroll_top_link scroll_trigger" id="scroll_page_top" data-scroll_type="top" data-scroll_target="#page_top" title="Remonter en haut de page"></span>
+
+                {% else %}
+                <p>
+                    Il n'y a ctuellement aucun log (Bizarre...)
+                </p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
+{% block page_js_bottom %}
+<script type="text/javascript">
+    setActiveMenu("menu_link_actions_logs");
+</script>
+{% endblock %}
+
+

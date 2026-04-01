@@ -1,0 +1,30 @@
+/*
+    Correctif CSS pour l'éditeur Quill afin de se fondre dans le thème
+*/
+
+.ql-toolbar.ql-snow {
+    border: 1px solid var(--controls-border-color);
+    border-radius: var(--box-border-radius);
+    background-color: var(--controls-paginate-background-color);
+}
+
+.ql-container.ql-snow{
+    font-size: 14px;
+    border:none;
+    border-bottom: 1px dashed var(--controls-border-color);
+}
+
+.ql-editor{
+    padding-left: 0;
+    padding-right: 0;
+    line-height: 1.5;
+}
+
+.ql-snow.ql-toolbar button.ql-html::after{
+    font-family: var(--font-family-material-icons);
+    content: '\eb7e';
+    font-size: 30px;
+    margin-top: -7px;
+    display: inline-block;
+    vertical-align: middle;
+}

@@ -1,0 +1,31 @@
+[project]
+name = "app"
+version="0.1"
+description="Flask boilerplate with auth, roles, and action logs"
+dependencies = [
+    "flask",
+    "flask-sqlalchemy",
+    "flask-mail",
+    "click",
+    "jsmin",
+    "cssmin",
+    "flask-assets",
+    "flask_caching",
+    "flask-marshmallow",
+    "config",
+    "python-dotenv",
+    "psycopg[binary]",
+    "requests",
+    "pyjwt",
+    "babel",
+    "redis",
+    "marshmallow-sqlalchemy",
+    "boto3[crt]",
+    "pylint",
+    "gunicorn",
+    "htmlmin"
+]
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"

@@ -1,0 +1,28 @@
+[BASIC]
+good-names = Base,
+            User,
+            Role,
+            ActionLogs,
+            i,
+            LOGGER_OUTPUT_FORMAT_STR,
+            LOGGING_LEVEL,
+            wb,
+            ws,
+            us,
+            rs,
+            ms,
+            S,
+            CYCLES
+
+[DESIGN]
+max-locals = 100
+
+[FORMAT]
+max-line-length=240
+
+[MESSAGES CONTROL]
+# Disable the "no-member" warning for the dynamically created classes
+disable=no-member, too-few-public-methods
+
+# Specify the names of the dynamically created classes that should be ignored
+ignored-classes=User,ActionLogs,Attachment,Role

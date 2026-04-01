@@ -1,0 +1,15 @@
+form{
+    max-width: 400px;
+    margin:auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+input[type='text'], input[type='password']{
+    width: 100%;
+    margin-top: 5px;
+}
+#role_tag{
+    text-transform: lowercase;
+}
+

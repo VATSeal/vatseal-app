@@ -1,0 +1,9 @@
+#logs_table{
+    font-size: 12px;
+}
+#logs_table th{
+    font-weight: 700;
+}
+td.history_details{
+    user-select: text;
+}

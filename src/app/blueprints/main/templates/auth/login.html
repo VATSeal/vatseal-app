@@ -1,0 +1,56 @@
+{% extends 'shared/_no_nav_left_layout.html' %}
+{% import "macros/assets_macros.html" as assets_macros %}
+{% block page_css %}
+    <!-- CSS de la Page -->
+    {{ assets_macros.css_bundle("login_css_bundle") }}
+{% endblock %}
+{% block page_js_top %}
+    <!-- JS de la Page -->
+    {{ assets_macros.js_bundle("login_js_bundle") }}
+{% endblock %}
+{% block content %}
+<div id="main-content">
+    <div class="card login_card" id="login_card">
+        {% if pageVars.bypass_sso in (1,'1') %}
+            <div class="card-title">
+                <h2><a href="{{ url_for('main.login') }}">Connexion</a> > Identifiants</h2>
+            </div>
+            <div class="card-content">
+                <form>
+                    <div class="form_fields_wrapper flex_col" id="login_form" >
+                        <div class="field_wrapper">
+                            <label class="label_field_display_name" for="email">EMAIL</label>
+                            <br>
+                            <input type="text" name="email" id="email" data-field_code="email" placeholder="votremail@domain.tld" />
+                        </div>
+                        <div class="field_wrapper">
+                            <label class="label_field_display_name" for="password">MOT DE PASSE</label>
+                            <br>
+                            <input type="password" name="password" id="password" data-field_code="password" autocomplete="on"/>
+                        </div>
+                        <div class="field_wrapper">
+                            <button class="button_blue connect_btn" id="alternate_login_submit_button" 
+                            data-action_http_url="{{ pageVars.action_http_url }}"
+                            data-redirect_url="{{ pageVars.redirect_url }}">Connexion</button>
+                        </div>
+                    </div>
+                </form>
+                
+            </div>
+        {% else %}
+            <div class="enterprise_auth">
+                <h3><a href="{{ url_for('main.login') }}">Connexion</a> > Compte Professionnel Microsoft</h3>
+                <br>
+                <div class="wrapper-flex-col-center">
+                    <a href="#" class="msauth button_blue">Connexion avec votre compte Microsoft</a>
+                </div>
+                <br/>
+                <p class="font_size_16">
+                    En cas de soucis de connexion essayez la <a href="{{ url_for('main.login') }}?bypass_sso=1" class="font_weight_300">méthode alternative</a>.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+{% block page_js_bottom %}{% endblock %}

@@ -1,0 +1,15 @@
+__pycache__
+.venv
+.vscode
+logs/
+.webassets-cache/
+compressed/
+.env
+webassets-external/
+.terraform/
+
+## Automatically added by the run_me-terraform script
+### DO NOT delete by hand
+#### Unless you know exactly what you are doing
+**/.run_me-terraform/
+

@@ -1,0 +1,42 @@
+/* CSS pour les pages de type largeur pleine */
+header{
+
+    background-color: var(--color-savee-blue);
+    position: fixed;
+    z-index: 10;
+    width: 100%;
+    color:#fff;
+    height: 60px;
+
+}
+
+header .header_items_wrapper{
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    height: 100%;
+    width: 1600px;
+    margin: auto;
+}
+header .header_items_wrapper a.app_name{
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 35px;
+    margin-top: -12px;
+}
+header .header_items_wrapper span.app_title{
+    margin-top: 5px;
+}
+
+#page_layout{
+    padding-top: 60px;
+}
+
+.w800_block{
+    width: 800px;
+    margin: auto;
+    margin-top: 32px;
+}

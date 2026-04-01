@@ -1,0 +1,17 @@
+<a href="{{ url_for('main.home') }}" class="app_name fcdefault">
+    <span class="app_name">App</span>
+</a>
+
+{% if is_authenticated() %}
+    <a href="{{ url_for('main.logout') }}" class="login_link">
+        <span class="button_outline_orange">
+            <span>Déconnexion ({{ session.user.firstname }} {{ session.user.lastname }})</span>
+            <span class="icon-logout"></span>
+        </span>
+    </a>
+{% else %}
+    <a href="{{ url_for('main.login') }}" class="login_link button_blue">
+        <span>Se connecter</span>
+        <span class="icon-login"></span>
+    </a>
+{% endif %}

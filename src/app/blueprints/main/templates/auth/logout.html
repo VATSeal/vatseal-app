@@ -1,0 +1,36 @@
+
+{% extends 'shared/_no_nav_left_layout.html' %}
+{% import "macros/assets_macros.html" as assets_macros %}
+{% block page_css %}
+    <!-- CSS de la Page -->
+    {{ assets_macros.css_bundle("logout_css_bundle") }}    <!-- END Overrided block : Page Specific CSS -->
+{% endblock %}
+{% block nav_left %}{% endblock %}
+{% block content %}
+<div id="main-content">
+    <div class="card logout_card">
+        <div class="card-title">
+            <h2>Déconnexion</h2>
+        </div>
+        <div class="card-content">
+            <p>
+                Vous avez été déconnecté.
+               
+            </p>
+            <p>
+                Vous allez être redirigé dans quelques secondes...
+            </p>
+            <p>
+                <span class="icon-arrows-cw animate-spin" style="font-size:80px;color:var(--color-tealgreen);"></span>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block page_js_bottom %}
+    <script type="text/javascript">
+        setTimeout(function(){
+            window.location.href = "{{ url_for('main.home') }}";
+        }, 2000);
+    </script>
+{% endblock %}

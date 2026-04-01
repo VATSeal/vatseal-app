@@ -1,0 +1,41 @@
+{% extends 'shared/_no_nav_left_layout.html' %}
+{% block page_css %}
+    <!-- CSS de la HomePage -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/error_pages.css') }}" type= "text/css" />
+{% endblock %}
+{% block content %}
+<div id="main-content">
+
+    <div class="card error_card">
+        <div class="card-title">
+            <h2>Oups... y'a comme un souci 😯</h2>
+        </div>
+        <div class="card-content">
+            <p class="txt_center">
+                <span class="icon-key error_icon" style="color:var(--color-sunny)"></span>
+            </p>
+            <br>
+            <p style="font-size:40px; color:var(--color-vivid-blue)" class="txt_center">
+                ERREUR 401 !
+            </p>
+            <br>
+            <p class="txt_center" style="font-size:18px;">
+                L'accès à cette page nécéssite d'être connecté.
+                <br>
+            </p>
+            <br>
+            <p class="txt_center">
+                <a href="{{ request.referrer }}" class="button_outline_orange">
+                    <span class=" icon-left-open"></span>
+                    <span>Page précédente</span>
+                </a>
+                <a href="{{ url_for('main.login')}}?redirect_url={{ request.url }}" class="button_outline_blue">
+                    <span>Se connecter</span>
+                    <span class="icon-login"></span>
+                </a>
+            </p>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}
