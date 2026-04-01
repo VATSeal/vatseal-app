@@ -7,6 +7,7 @@ compressed/
 .env
 webassets-external/
 .terraform/
+.claude/settings.local.json
 
 ## Automatically added by the run_me-terraform script
 ### DO NOT delete by hand
