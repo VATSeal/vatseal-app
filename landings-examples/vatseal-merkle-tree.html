@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VATSeal — 6 couches de preuve : comment vos attestations deviennent infalsifiables</title>
+<meta name="description" content="PDF/A signé, horodatage qualifié eIDAS, LTV, arbre de Merkle sur GitHub, archivage WORM. Découvrez les 6 éléments qui rendent chaque attestation VATSeal opposable en cas de contrôle.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2D6E;
+    --green: #22C27A;
+    --dark: #0A1628;
+    --light-bg: #F8FAFB;
+    --text: #1E293B;
+    --muted: #64748B;
+    --subtle: #94A3B8;
+    --border: #E2E8F0;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --orange: #F97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+
+  .pill {
+    display: inline-block; padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .pill--green { background: rgba(34,194,122,0.1); color: var(--green); }
+  .pill--navy { background: rgba(15,45,110,0.1); color: var(--navy); }
+
+  .section-title {
+    font-size: clamp(26px, 3vw, 36px); font-weight: 800; color: var(--navy); margin: 16px 0 12px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--muted); max-width: 700px; margin: 0 auto; line-height: 1.6;
+  }
+
+  /* ── Nav ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.92); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav__inner {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav__logo-text { font-size: 30px; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.5px; }
+  .nav__links { display: flex; align-items: center; gap: 28px; }
+  .nav__link { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav__link:hover { color: var(--green); }
+  .nav__cta { background: var(--green); color: #fff; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; transition: transform 0.2s; }
+  .nav__cta:hover { transform: translateY(-1px); }
+  .nav__hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav__hamburger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
+
+  @media (max-width: 768px) {
+    .nav__links { display: none; }
+    .nav__links.open {
+      display: flex; flex-direction: column; position: absolute;
+      top: 64px; left: 0; right: 0; background: var(--dark);
+      padding: 20px 24px; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav__hamburger { display: block; }
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(165deg, var(--dark) 0%, var(--navy) 50%, #1a3f8f 100%);
+    padding-top: 140px; padding-bottom: 100px; position: relative; overflow: hidden;
+  }
+  .hero__grid-pattern {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(34,194,122,0.04) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(34,194,122,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero__glow {
+    position: absolute; top: -20%; right: -10%; width: 600px; height: 600px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(34,194,122,0.08), transparent 70%);
+  }
+  .hero__content { position: relative; max-width: 760px; }
+  .hero h1 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; color: #fff; line-height: 1.12; margin: 20px 0 0; letter-spacing: -1.5px; }
+  .hero h1 span { color: var(--green); }
+  .hero__sub { font-size: 18px; color: rgba(255,255,255,0.6); line-height: 1.7; margin: 24px 0 36px; max-width: 620px; }
+  .hero__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--green); color: #fff; padding: 16px 36px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 24px rgba(34,194,122,0.25); transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(34,194,122,0.35); }
+  .btn-ghost { border: 2px solid rgba(255,255,255,0.2); color: #fff; padding: 16px 32px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; transition: border-color 0.2s; background: none; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); }
+  .hero__badges { display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap; }
+  .hero__badge { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.4); font-size: 13px; font-weight: 500; }
+  .hero__badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* ── Proof overview cards ── */
+  .proof-overview {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+  }
+  .proof-ov-card {
+    background: #fff; border-radius: 14px; padding: 24px 28px;
+    border: 1px solid var(--border); display: flex; gap: 16px; align-items: flex-start;
+    transition: transform 0.2s; cursor: pointer; text-decoration: none; color: inherit;
+  }
+  .proof-ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(15,45,110,0.08); }
+  .proof-ov-card__num {
+    font-size: 14px; font-weight: 800; color: var(--green);
+    background: rgba(34,194,122,0.1); padding: 6px 10px; border-radius: 8px;
+    flex-shrink: 0; font-family: 'Space Grotesk', sans-serif;
+  }
+  .proof-ov-card h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .proof-ov-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .proof-ov-card__arrow { color: var(--green); font-size: 18px; margin-left: auto; align-self: center; flex-shrink: 0; }
+
+  /* ── Detail section ── */
+  .detail { scroll-margin-top: 80px; }
+  .detail__header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+  }
+  .detail__num {
+    font-size: 18px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, var(--navy), #1a3f8f);
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    box-shadow: 0 4px 12px rgba(15,45,110,0.3); flex-shrink: 0;
+  }
+  .detail__title { font-size: 24px; font-weight: 800; color: var(--navy); }
+
+  .detail__grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+  }
+  .detail__text p { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+  .detail__text p strong { color: var(--text); }
+
+  .detail__box {
+    background: var(--light-bg); border-radius: 16px; padding: 28px;
+    border: 1px solid var(--border);
+  }
+  .detail__box--dark {
+    background: var(--dark); border: 1px solid rgba(255,255,255,0.08); color: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .detail__grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Callout ── */
+  .callout {
+    background: rgba(34,194,122,0.06); border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 24px 0;
+  }
+  .callout p { font-size: 15px; color: #475569; line-height: 1.6; margin: 0; }
+  .callout strong { color: var(--green); }
+
+  .callout--navy {
+    background: rgba(15,45,110,0.04); border-left-color: var(--navy);
+  }
+  .callout--navy strong { color: var(--navy); }
+
+  /* ── Norm badge ── */
+  .norm-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .norm-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    background: rgba(15,45,110,0.06); color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* ── Merkle SVG ── */
+  .merkle-svg { width: 100%; max-width: 520px; height: auto; }
+  .merkle-svg text { font-family: 'Space Grotesk', sans-serif; }
+
+  @keyframes pulse-node { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  .node-pulse { animation: pulse-node 3s ease-in-out infinite; }
+  .node-pulse-delay { animation: pulse-node 3s ease-in-out 0.5s infinite; }
+  .node-pulse-delay2 { animation: pulse-node 3s ease-in-out 1s infinite; }
+
+  /* ── Why GitHub cards ── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+  }
+  .why-card {
+    background: #fff; border-radius: 16px; padding: 28px;
+    border: 1px solid var(--border); border-top: 3px solid var(--green);
+    transition: transform 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-card__icon { font-size: 32px; margin-bottom: 12px; }
+  .why-card h4 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .why-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── Highlight box ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--dark), var(--navy));
+    border-radius: 20px; padding: 40px; color: #fff; position: relative; overflow: hidden;
+  }
+  .highlight-box__grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(34,194,122,0.03) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(34,194,122,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .highlight-box__content { position: relative; }
+  .highlight-box h3 { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+  .highlight-box h3 span { color: var(--green); }
+  .highlight-box p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 12px; max-width: 640px; }
+
+  /* ── Hash demo ── */
+  .hash-demo {
+    background: var(--dark); border-radius: 16px; padding: 28px; overflow-x: auto;
+  }
+  .hash-demo__dots { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .hash-demo__dot { width: 12px; height: 12px; border-radius: 50%; }
+  .hash-demo__label { color: rgba(255,255,255,0.3); font-size: 13px; margin-left: 8px; font-family: monospace; }
+  .hash-demo pre { margin: 0; font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.8); font-family: 'JetBrains Mono', 'Fira Code', monospace; white-space: pre-wrap; }
+  .hash-demo .comment { color: rgba(255,255,255,0.35); }
+  .hash-demo .green { color: var(--green); }
+  .hash-demo .amber { color: var(--amber); }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 780px; margin: 0 auto; }
+  .faq-item { background: #fff; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; transition: box-shadow 0.3s; }
+  .faq-item.open { box-shadow: 0 4px 24px rgba(15,45,110,0.08); }
+  .faq-toggle { width: 100%; padding: 20px 24px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600; color: var(--navy); text-align: left; line-height: 1.4; }
+  .faq-toggle__icon { font-size: 24px; color: var(--green); margin-left: 16px; flex-shrink: 0; transition: transform 0.3s; }
+  .faq-item.open .faq-toggle__icon { transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-item.open .faq-answer { max-height: 600px; }
+  .faq-answer__inner { padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #475569; }
+
+  /* ── Trust CTA ── */
+  .trust-cta { background: linear-gradient(135deg, var(--dark), var(--navy)); border-radius: 24px; padding: 56px 48px; text-align: center; position: relative; overflow: hidden; }
+  .trust-cta__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(34,194,122,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(34,194,122,0.03) 1px, transparent 1px); background-size: 40px 40px; }
+  .trust-cta h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 800; color: #fff; margin-bottom: 16px; position: relative; }
+  .trust-cta h2 span { color: var(--green); }
+  .trust-cta p { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto 32px; line-height: 1.7; position: relative; }
+
+  .legal-refs { text-align: center; margin-top: 40px; padding: 20px; background: var(--light-bg); border-radius: 12px; font-size: 12px; color: var(--subtle); line-height: 1.8; }
+
+  /* ── Footer ── */
+  .footer { background: var(--dark); padding: 48px 0 32px; border-top: 2px solid rgba(34,194,122,0.1); }
+  .footer__grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+  .footer__brand p { color: rgba(255,255,255,0.4); font-size: 13px; max-width: 280px; line-height: 1.6; margin-top: 12px; }
+  .footer__cols { display: flex; gap: 48px; flex-wrap: wrap; }
+  .footer__col h5 { color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .footer__col a { display: block; color: rgba(255,255,255,0.4); font-size: 14px; text-decoration: none; padding: 4px 0; transition: color 0.2s; }
+  .footer__col a:hover { color: var(--green); }
+  .footer__bottom { max-width: 1140px; margin: 32px auto 0; padding: 16px 24px 0; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.25); }
+
+  /* ── Separator ── */
+  .section-sep { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── Utility ── */
+  .text-center { text-align: center; }
+  .mb-56 { margin-bottom: 56px; }
+  .mb-48 { margin-bottom: 48px; }
+  .mb-32 { margin-bottom: 32px; }
+  .bg-light { background: var(--light-bg); }
+  .bg-white { background: #fff; }
+  html { scroll-behavior: smooth; }
+
+  @media (max-width: 600px) {
+    .hero { padding-top: 100px; padding-bottom: 60px; }
+    .hero__badges { gap: 20px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .trust-cta { padding: 40px 24px; }
+    .footer__grid { flex-direction: column; }
+    .highlight-box { padding: 28px 20px; }
+    .proof-overview { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "6 couches de preuve : comment vos attestations VATSeal deviennent infalsifiables",
+  "description": "PDF/A signé, horodatage qualifié eIDAS, LTV, arbre de Merkle sur GitHub, archivage WORM. Explication claire de la chaîne de preuve VATSeal.",
+  "publisher": { "@type": "Organization", "name": "VATSeal" },
+  "about": ["PDF/A-2b", "RFC 3161", "eIDAS", "Merkle Tree", "WORM archiving", "LTV", "Digital signature"]
+}
+</script>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="vatseal-landing.html" class="nav__logo">
+      <svg viewBox="0 0 28 36" width="28" height="36" fill="none">
+        <path d="M14 2L26 6.5C26.6 6.8 27 7.3 27 8V21C27 25 24.5 28.5 21 30.5L14 34L7 30.5C3.5 28.5 1 25 1 21V8C1 7.3 1.4 6.8 2 6.5L14 2Z" fill="#0F2D6E" stroke="#22C27A" stroke-width="1.5"/>
+        <path d="M8 18L12 22L20 14" stroke="#22C27A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav__logo-text">VAT<span style="color:#22C27A;margin-left:3px">Seal</span></span>
+    </a>
+    <button class="nav__hamburger" onclick="document.querySelector('.nav__links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__links">
+      <a href="vatseal-landing.html" class="nav__link">Accueil</a>
+      <a href="#overview" class="nav__link">Les 6 couches</a>
+      <a href="#pdfa" class="nav__link">PDF/A</a>
+      <a href="#merkle" class="nav__link">Merkle Tree</a>
+      <a href="#faq" class="nav__link">FAQ</a>
+      <a href="vatseal-landing.html#pricing" class="nav__cta">Essai gratuit</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ 1. HERO ══════ -->
+<section class="hero">
+  <div class="hero__grid-pattern"></div>
+  <div class="hero__glow"></div>
+  <div class="container">
+    <div class="hero__content">
+      <span class="pill pill--green">Cha&icirc;ne de preuve</span>
+      <h1>6 couches de preuve ind&eacute;pendantes.<br><span>Aucune ne d&eacute;pend de notre bonne volont&eacute;.</span></h1>
+      <p class="hero__sub">Chaque attestation VATSeal est prot&eacute;g&eacute;e par 6 m&eacute;canismes distincts : signature du PDF, horodatage qualifi&eacute;, validation long terme, arbre de Merkle public, et archivage inalt&eacute;rable. Si l'un &eacute;choue, les cinq autres tiennent.</p>
+      <div class="hero__actions">
+        <a href="#overview" class="btn-primary">D&eacute;couvrir les 6 couches &rarr;</a>
+        <a href="vatseal-landing.html#pricing" class="btn-ghost">Essayer gratuitement</a>
+      </div>
+    </div>
+    <div class="hero__badges">
+      <div class="hero__badge">PDF/A-2b sign&eacute;</div>
+      <div class="hero__badge">Timestamp RFC 3161</div>
+      <div class="hero__badge">LTV embarqu&eacute;</div>
+      <div class="hero__badge">Merkle Tree + GitHub</div>
+      <div class="hero__badge">Archivage WORM</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 2. VUE D'ENSEMBLE DES 6 COUCHES ══════ -->
+<section id="overview" class="section bg-light">
+  <div class="container">
+    <div class="text-center mb-56">
+      <span class="pill pill--green">Vue d'ensemble</span>
+      <h2 class="section-title">Ce que contient chaque attestation</h2>
+      <p class="section-sub">Chaque &eacute;l&eacute;ment est v&eacute;rifiable ind&eacute;pendamment. Ensemble, ils rendent la falsification virtuellement impossible.</p>
+    </div>
+
+    <!-- 6 couches - layout empilé -->
+    <div style="max-width:600px; margin:0 auto 48px; display:flex; flex-direction:column; gap:6px;">
+      <div style="background:var(--navy); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:16px; opacity:0.95;">
+        <span style="font-size:28px;">&#128196;</span>
+        <div>
+          <div style="color:#fff; font-size:15px; font-weight:700;">01 &mdash; PDF/A-2b sign&eacute;</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:12px;">Format d'archivage ISO 19005 &middot; V&eacute;rifiable dans Adobe Reader</div>
+        </div>
+      </div>
+      <div style="background:var(--navy); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:16px; opacity:0.88;">
+        <span style="font-size:28px;">&#128337;</span>
+        <div>
+          <div style="color:#fff; font-size:15px; font-weight:700;">02 &mdash; Horodatage qualifi&eacute; RFC 3161</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:12px;">Autorit&eacute; EUTL &middot; R&egrave;glement eIDAS</div>
+        </div>
+      </div>
+      <div style="background:var(--navy); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:16px; opacity:0.80;">
+        <span style="font-size:28px;">&#128274;</span>
+        <div>
+          <div style="color:#fff; font-size:15px; font-weight:700;">03 &mdash; Signature VATSeal</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:12px;">Certificat EV &middot; Entit&eacute; l&eacute;gale identifiable (SIRET)</div>
+        </div>
+      </div>
+      <div style="background:var(--navy); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:16px; opacity:0.72;">
+        <span style="font-size:28px;">&#128279;</span>
+        <div>
+          <div style="color:#fff; font-size:15px; font-weight:700;">04 &mdash; Validation long terme (LTV)</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:12px;">OCSP + CRL embarqu&eacute;s &middot; V&eacute;rifiable ind&eacute;finiment</div>
+        </div>
+      </div>
+      <div style="background:var(--green); border-radius:12px; padding:18px 24px; display:flex; align-items:center; gap:16px; border:2px solid #fff;">
+        <span style="font-size:28px;">&#127795;</span>
+        <div>
+          <div style="color:#fff; font-size:15px; font-weight:800;">05 &mdash; Arbre de Merkle + GitHub</div>
+          <div style="color:rgba(255,255,255,0.7); font-size:12px;">Preuve publique &middot; Sign&eacute; GPG &middot; V&eacute;rifiable par tous</div>
+        </div>
+      </div>
+      <div style="background:var(--navy); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:16px; opacity:0.62;">
+        <span style="font-size:28px;">&#128451;</span>
+        <div>
+          <div style="color:#fff; font-size:15px; font-weight:700;">06 &mdash; Archivage WORM</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:12px;">Write Once Read Many &middot; R&eacute;tention 10 ans</div>
+        </div>
+      </div>
+      <p style="text-align:center; font-size:13px; color:var(--subtle); margin-top:12px;">Chaque couche fonctionne ind&eacute;pendamment. Si l'une &eacute;choue, les cinq autres tiennent.</p>
+    </div>
+
+    <div class="proof-overview">
+      <a href="#pdfa" class="proof-ov-card">
+        <span class="proof-ov-card__num">01</span>
+        <div><h4>PDF/A-2b sign&eacute;</h4><p>Format d'archivage ISO 19005, v&eacute;rifiable dans Adobe Reader. Le document se suffit &agrave; lui-m&ecirc;me.</p></div>
+        <span class="proof-ov-card__arrow">&darr;</span>
+      </a>
+      <a href="#timestamp" class="proof-ov-card">
+        <span class="proof-ov-card__num">02</span>
+        <div><h4>Horodatage qualifi&eacute;</h4><p>Timestamp RFC 3161 d&eacute;livr&eacute; par une autorit&eacute; qualifi&eacute;e eIDAS. Prouve la date, point final.</p></div>
+        <span class="proof-ov-card__arrow">&darr;</span>
+      </a>
+      <a href="#signature" class="proof-ov-card">
+        <span class="proof-ov-card__num">03</span>
+        <div><h4>Signature VATSeal</h4><p>Certificat EV identifiant l'entit&eacute; l&eacute;gale VATSeal. L'attesteur est tra&ccedil;able et responsable.</p></div>
+        <span class="proof-ov-card__arrow">&darr;</span>
+      </a>
+      <a href="#ltv" class="proof-ov-card">
+        <span class="proof-ov-card__num">04</span>
+        <div><h4>Validation long terme</h4><p>Tout le n&eacute;cessaire pour v&eacute;rifier la signature dans 10 ans est embarqu&eacute; dans le PDF lui-m&ecirc;me.</p></div>
+        <span class="proof-ov-card__arrow">&darr;</span>
+      </a>
+      <a href="#merkle" class="proof-ov-card">
+        <span class="proof-ov-card__num">05</span>
+        <div><h4>Arbre de Merkle public</h4><p>Empreinte publi&eacute;e quotidiennement sur GitHub. V&eacute;rifiable par n'importe qui, sans nous.</p></div>
+        <span class="proof-ov-card__arrow">&darr;</span>
+      </a>
+      <a href="#worm" class="proof-ov-card">
+        <span class="proof-ov-card__num">06</span>
+        <div><h4>Archivage WORM</h4><p>&Eacute;crit une fois, lisible toujours. Ni VATSeal ni personne ne peut supprimer ou modifier une attestation archiv&eacute;e.</p></div>
+        <span class="proof-ov-card__arrow">&darr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 3. DÉTAIL : PDF/A-2b ══════ -->
+<section id="pdfa" class="detail section bg-white">
+  <div class="container">
+    <div class="detail__header">
+      <div class="detail__num">01</div>
+      <h2 class="detail__title">PDF/A-2b : un document qui se suffit &agrave; lui-m&ecirc;me</h2>
+    </div>
+    <div class="detail__grid">
+      <div class="detail__text">
+        <p>Le format PDF/A est la norme internationale pour l'archivage de documents num&eacute;riques. Contrairement &agrave; un PDF classique, un PDF/A <strong>embarque tout ce dont il a besoin</strong> pour &ecirc;tre affich&eacute; et v&eacute;rifi&eacute; dans 10, 20, ou 50 ans : polices, couleurs, m&eacute;tadonn&eacute;es.</p>
+        <p>Pas de lien externe qui pourrait dispara&icirc;tre. Pas de d&eacute;pendance &agrave; un logiciel particulier. Un PDF/A ouvert dans Adobe Reader en 2040 s'affichera exactement comme aujourd'hui.</p>
+        <p>C'est le format exig&eacute; par l'administration fran&ccedil;aise pour les factures &eacute;lectroniques (norme Factur-X) et par de nombreux tribunaux europ&eacute;ens pour les pi&egrave;ces justificatives.</p>
+        <div class="norm-badges">
+          <span class="norm-badge">ISO 19005-2</span>
+          <span class="norm-badge">PDF/A-2b</span>
+        </div>
+        <div class="callout">
+          <p><strong>Pourquoi &laquo; 2b &raquo; ?</strong> Le &laquo; 2 &raquo; autorise les pi&egrave;ces jointes (ici, le XML VIES brut). Le &laquo; b &raquo; (basic) garantit la reproduction visuelle. VATSeal embarque la r&eacute;ponse SOAP de VIES directement dans le PDF &mdash; un seul fichier contient tout le dossier.</p>
+        </div>
+      </div>
+      <div>
+        <!-- PDF/A visual -->
+        <div class="detail__box">
+          <svg viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <!-- PDF document -->
+            <rect x="60" y="10" width="280" height="260" rx="12" fill="#fff" stroke="#0F2D6E" stroke-width="2"/>
+            <!-- Header bar -->
+            <rect x="60" y="10" width="280" height="36" rx="12" fill="#0F2D6E"/>
+            <rect x="60" y="34" width="280" height="12" fill="#0F2D6E"/>
+            <text x="200" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">ATTESTATION TVA &mdash; PDF/A-2b</text>
+            <!-- Content lines -->
+            <rect x="80" y="60" width="180" height="6" rx="3" fill="#E2E8F0"/>
+            <rect x="80" y="76" width="140" height="6" rx="3" fill="#E2E8F0"/>
+            <rect x="80" y="92" width="160" height="6" rx="3" fill="#E2E8F0"/>
+            <!-- Green check area -->
+            <rect x="80" y="112" width="240" height="44" rx="8" fill="rgba(34,194,122,0.08)" stroke="#22C27A" stroke-width="1.5"/>
+            <text x="200" y="130" text-anchor="middle" fill="#22C27A" font-size="10" font-weight="700">VIES : VALIDE</text>
+            <text x="200" y="146" text-anchor="middle" fill="#64748B" font-size="9">DE123456789 &middot; 2026-04-01 09:14:22 UTC</text>
+            <!-- Attachment icon -->
+            <rect x="80" y="170" width="100" height="30" rx="6" fill="rgba(15,45,110,0.06)" stroke="#0F2D6E" stroke-width="1"/>
+            <text x="130" y="190" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">&#128206; vies-response.xml</text>
+            <!-- Signature area -->
+            <rect x="80" y="216" width="240" height="36" rx="8" fill="rgba(15,45,110,0.04)" stroke="var(--border)" stroke-width="1"/>
+            <text x="200" y="232" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">&#9989; Sign&eacute; par VATSeal SAS &middot; Horodat&eacute; &middot; LTV</text>
+            <text x="200" y="246" text-anchor="middle" fill="#64748B" font-size="8">V&eacute;rifiable dans Adobe Reader</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-sep"/>
+
+<!-- ══════ 4. DÉTAIL : HORODATAGE QUALIFIÉ ══════ -->
+<section id="timestamp" class="detail section bg-white">
+  <div class="container">
+    <div class="detail__header">
+      <div class="detail__num">02</div>
+      <h2 class="detail__title">Horodatage qualifi&eacute; : la date certifi&eacute;e par un tiers</h2>
+    </div>
+    <div class="detail__grid">
+      <div class="detail__text">
+        <p>Un horodatage qualifi&eacute; (qualified timestamp) est d&eacute;livr&eacute; par une <strong>autorit&eacute; d'horodatage reconnue par l'Union europ&eacute;enne</strong> et inscrite sur la liste de confiance EUTL. Ce n'est pas VATSeal qui d&eacute;cide de la date &mdash; c'est un tiers de confiance ind&eacute;pendant.</p>
+        <p>Concr&egrave;tement : au moment o&ugrave; l'attestation est g&eacute;n&eacute;r&eacute;e, son empreinte est envoy&eacute;e &agrave; l'autorit&eacute; d'horodatage, qui retourne un jeton sign&eacute; contenant la date et l'heure exactes. Ce jeton est int&eacute;gr&eacute; dans le PDF.</p>
+        <p>Cons&eacute;quence juridique : selon le r&egrave;glement eIDAS, un horodatage qualifi&eacute; b&eacute;n&eacute;ficie d'une <strong>pr&eacute;somption l&eacute;gale d'exactitude</strong> de la date dans toute l'Union europ&eacute;enne. C'est la preuve d'ant&eacute;riorit&eacute; la plus forte que le droit europ&eacute;en reconnaisse.</p>
+        <div class="norm-badges">
+          <span class="norm-badge">RFC 3161</span>
+          <span class="norm-badge">eIDAS art. 41</span>
+          <span class="norm-badge">ETSI EN 319 422</span>
+          <span class="norm-badge">Liste EUTL</span>
+        </div>
+        <div class="callout">
+          <p><strong>Pourquoi c'est important &rarr;</strong> En cas de litige, personne ne peut pr&eacute;tendre que l'attestation a &eacute;t&eacute; fabriqu&eacute;e apr&egrave;s coup. La date est certifi&eacute;e par une autorit&eacute; qui n'a aucun lien avec VATSeal ni avec vous.</p>
+        </div>
+      </div>
+      <div>
+        <div class="detail__box">
+          <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <!-- VATSeal -->
+            <rect x="20" y="40" width="120" height="60" rx="10" fill="#0F2D6E"/>
+            <text x="80" y="68" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">VATSeal</text>
+            <text x="80" y="86" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">Empreinte PDF</text>
+            <!-- Arrow -->
+            <line x1="150" y1="70" x2="190" y2="70" stroke="#22C27A" stroke-width="2"/>
+            <polygon points="188,64 204,70 188,76" fill="#22C27A"/>
+            <text x="170" y="56" text-anchor="middle" fill="#64748B" font-size="8">hash</text>
+            <!-- TSA -->
+            <rect x="210" y="20" width="170" height="100" rx="12" fill="rgba(34,194,122,0.08)" stroke="#22C27A" stroke-width="2"/>
+            <text x="295" y="48" text-anchor="middle" fill="#22C27A" font-size="10" font-weight="700">AUTORIT&Eacute; D'HORODATAGE</text>
+            <text x="295" y="66" text-anchor="middle" fill="#0F2D6E" font-size="11" font-weight="700">Tiers qualifi&eacute; eIDAS</text>
+            <text x="295" y="84" text-anchor="middle" fill="#64748B" font-size="9">Inscrit sur la liste EUTL</text>
+            <text x="295" y="108" text-anchor="middle" fill="#64748B" font-size="8">Ind&eacute;pendant de VATSeal</text>
+            <!-- Arrow back -->
+            <line x1="295" y1="130" x2="295" y2="160" stroke="#22C27A" stroke-width="2"/>
+            <polygon points="289,158 295,174 301,158" fill="#22C27A"/>
+            <!-- Token -->
+            <rect x="210" y="178" width="170" height="50" rx="10" fill="#0F2D6E"/>
+            <text x="295" y="198" text-anchor="middle" fill="#22C27A" font-size="10" font-weight="700">JETON SIGN&Eacute;</text>
+            <text x="295" y="216" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">2026-04-01 09:14:22 UTC</text>
+            <!-- Label -->
+            <text x="200" y="240" text-anchor="middle" fill="#94A3B8" font-size="9">Le jeton est int&eacute;gr&eacute; dans le PDF</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-sep"/>
+
+<!-- ══════ 5. DÉTAIL : SIGNATURE DU PDF ══════ -->
+<section id="signature" class="detail section bg-white">
+  <div class="container">
+    <div class="detail__header">
+      <div class="detail__num">03</div>
+      <h2 class="detail__title">Signature VATSeal : un sceau qui identifie l'attesteur</h2>
+    </div>
+    <div class="detail__grid">
+      <div class="detail__text">
+        <p>Chaque attestation est sign&eacute;e num&eacute;riquement par VATSeal avec un <strong>certificat Extended Validation (EV)</strong>. Ce type de certificat est le plus exigeant : il v&eacute;rifie l'existence l&eacute;gale de l'entreprise, son SIRET, son si&egrave;ge social.</p>
+        <p>En ouvrant le PDF dans Adobe Reader, le panneau de signatures affiche un bandeau vert avec l'identit&eacute; compl&egrave;te de VATSeal SAS. Le lecteur peut v&eacute;rifier en un clic que le document n'a pas &eacute;t&eacute; modifi&eacute; depuis sa signature.</p>
+        <p>L'int&eacute;r&ecirc;t juridique : la signature lie VATSeal &agrave; l'attestation. VATSeal <strong>engage sa responsabilit&eacute; l&eacute;gale</strong> en tant que tiers ind&eacute;pendant. Ce n'est pas l'entreprise qui s'auto-atteste &mdash; c'est un tiers identifiable et tra&ccedil;able qui certifie.</p>
+        <div class="norm-badges">
+          <span class="norm-badge">eIDAS art. 25</span>
+          <span class="norm-badge">Certificat EV</span>
+          <span class="norm-badge">PAdES (ETSI EN 319 142)</span>
+        </div>
+      </div>
+      <div>
+        <div class="detail__box">
+          <!-- Simplified signature panel -->
+          <div style="background:#fff; border-radius:8px; padding:16px; border:1px solid var(--border); margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+              <div style="width:20px; height:20px; border-radius:50%; background:#22C27A; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:700;">&#10003;</div>
+              <span style="font-size:14px; font-weight:700; color:#0F2D6E;">Signature valide</span>
+            </div>
+            <div style="font-size:13px; color:var(--muted); line-height:1.7; padding-left:28px;">
+              <div>Sign&eacute; par : <strong style="color:var(--text);">VATSeal SAS</strong></div>
+              <div>Certificat : Extended Validation (EV)</div>
+              <div>Le document n'a pas &eacute;t&eacute; modifi&eacute; depuis la signature</div>
+              <div style="margin-top:8px; padding:6px 10px; background:rgba(34,194,122,0.06); border-radius:6px; font-size:12px; color:#22C27A; font-weight:600;">L'identit&eacute; du signataire est valide</div>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--subtle); text-align:center;">Ce que vous voyez dans le panneau de signatures d'Adobe Reader</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-sep"/>
+
+<!-- ══════ 6. DÉTAIL : LTV ══════ -->
+<section id="ltv" class="detail section bg-white">
+  <div class="container">
+    <div class="detail__header">
+      <div class="detail__num">04</div>
+      <h2 class="detail__title">LTV : v&eacute;rifiable dans 10 ans sans rien demander &agrave; personne</h2>
+    </div>
+    <div class="detail__grid">
+      <div class="detail__text">
+        <p>Un certificat de signature a une dur&eacute;e de vie limit&eacute;e (1 &agrave; 3 ans en g&eacute;n&eacute;ral). Sans pr&eacute;caution, un PDF sign&eacute; aujourd'hui pourrait &ecirc;tre consid&eacute;r&eacute; comme &laquo; non v&eacute;rifiable &raquo; dans quelques ann&eacute;es si le certificat a expir&eacute; ou si le serveur de r&eacute;vocation n'est plus en ligne.</p>
+        <p>La <strong>validation long terme (LTV)</strong> r&egrave;gle ce probl&egrave;me d&egrave;s le d&eacute;part. Au moment de la signature, VATSeal int&egrave;gre dans le PDF :</p>
+        <p>&bull; La <strong>r&eacute;ponse OCSP</strong> (preuve que le certificat n'&eacute;tait pas r&eacute;voqu&eacute; &agrave; l'instant de la signature)<br>
+           &bull; La <strong>liste de r&eacute;vocation (CRL)</strong> compl&egrave;te<br>
+           &bull; La <strong>cha&icirc;ne de certificats</strong> jusqu'&agrave; l'autorit&eacute; racine</p>
+        <p>R&eacute;sultat : le PDF contient tout ce qu'il faut pour prouver que la signature &eacute;tait valide au moment o&ugrave; elle a &eacute;t&eacute; appos&eacute;e &mdash; m&ecirc;me si VATSeal change de certificat, m&ecirc;me si l'autorit&eacute; de certification dispara&icirc;t.</p>
+        <div class="norm-badges">
+          <span class="norm-badge">PAdES-LTV</span>
+          <span class="norm-badge">ETSI EN 319 142</span>
+          <span class="norm-badge">OCSP</span>
+          <span class="norm-badge">CRL</span>
+        </div>
+        <div class="callout">
+          <p><strong>En clair &rarr;</strong> Ouvrez votre attestation dans Adobe Reader dans 10 ans : le bandeau de signature sera toujours vert, sans aucune d&eacute;pendance &agrave; un serveur ou &agrave; VATSeal.</p>
+        </div>
+      </div>
+      <div>
+        <div class="detail__box">
+          <h4 style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:16px;">Ce que le PDF embarque pour la LTV</h4>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; gap:12px; align-items:center; padding:12px; background:rgba(34,194,122,0.06); border-radius:8px;">
+              <div style="width:32px; height:32px; border-radius:50%; background:var(--green); display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; flex-shrink:0;">&#128274;</div>
+              <div><strong style="font-size:13px; color:var(--navy);">R&eacute;ponse OCSP</strong><p style="font-size:12px; color:var(--muted); margin:0;">Le certificat n'&eacute;tait pas r&eacute;voqu&eacute; &agrave; 09:14:22 UTC</p></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; padding:12px; background:rgba(34,194,122,0.06); border-radius:8px;">
+              <div style="width:32px; height:32px; border-radius:50%; background:var(--green); display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; flex-shrink:0;">&#128220;</div>
+              <div><strong style="font-size:13px; color:var(--navy);">Liste de r&eacute;vocation (CRL)</strong><p style="font-size:12px; color:var(--muted); margin:0;">Copie compl&egrave;te de la CRL du jour</p></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; padding:12px; background:rgba(34,194,122,0.06); border-radius:8px;">
+              <div style="width:32px; height:32px; border-radius:50%; background:var(--green); display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; flex-shrink:0;">&#128279;</div>
+              <div><strong style="font-size:13px; color:var(--navy);">Cha&icirc;ne de certificats</strong><p style="font-size:12px; color:var(--muted); margin:0;">Du certificat VATSeal jusqu'&agrave; l'autorit&eacute; racine</p></div>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--subtle); text-align:center; margin-top:16px;">Tout est dans le fichier. Aucun serveur externe n&eacute;cessaire.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-sep"/>
+
+<!-- ══════ 7. DÉTAIL : ARBRE DE MERKLE + GITHUB ══════ -->
+<section id="merkle" class="detail section bg-white">
+  <div class="container">
+    <div class="detail__header">
+      <div class="detail__num">05</div>
+      <h2 class="detail__title">Arbre de Merkle : la preuve publique que personne ne contr&ocirc;le</h2>
+    </div>
+
+    <!-- Sous-section : c'est quoi un hash -->
+    <div class="detail__grid" style="margin-bottom:56px;">
+      <div class="detail__text">
+        <h3 style="font-size:20px; font-weight:700; color:var(--navy); margin-bottom:16px;">D'abord, c'est quoi une &laquo; empreinte &raquo; ?</h3>
+        <p>Imaginez qu'on passe votre attestation PDF dans une moulinette math&eacute;matique. Il en sort une cha&icirc;ne de 64 caract&egrave;res &mdash; toujours la m&ecirc;me pour le m&ecirc;me document, et <strong>totalement diff&eacute;rente</strong> si on change ne serait-ce qu'une virgule.</p>
+        <p>C'est comme une empreinte digitale : elle est unique, et elle ne r&eacute;v&egrave;le rien sur le contenu du document. Elle prouve simplement qu'il n'a pas &eacute;t&eacute; alt&eacute;r&eacute;.</p>
+        <div class="callout">
+          <p><strong>R&egrave;gle d'or &rarr;</strong> Si l'empreinte correspond, le document est authentique. Si elle diff&egrave;re, m&ecirc;me d'un seul caract&egrave;re, c'est qu'il a &eacute;t&eacute; modifi&eacute;.</p>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center; align-items:center;">
+        <svg class="merkle-svg" viewBox="0 0 440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="30" width="100" height="120" rx="8" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <rect x="46" y="50" width="68" height="6" rx="3" fill="#E2E8F0"/>
+          <rect x="46" y="66" width="52" height="6" rx="3" fill="#E2E8F0"/>
+          <rect x="46" y="82" width="60" height="6" rx="3" fill="#E2E8F0"/>
+          <rect x="46" y="98" width="44" height="6" rx="3" fill="#E2E8F0"/>
+          <rect x="46" y="114" width="56" height="6" rx="3" fill="#E2E8F0"/>
+          <text x="80" y="22" text-anchor="middle" fill="#0F2D6E" font-size="12" font-weight="700">Attestation PDF</text>
+          <line x1="145" y1="90" x2="195" y2="90" stroke="#22C27A" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <polygon points="195,84 210,90 195,96" fill="#22C27A"/>
+          <rect x="215" y="60" width="80" height="60" rx="12" fill="#0F2D6E"/>
+          <text x="255" y="85" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">SHA-256</text>
+          <text x="255" y="105" text-anchor="middle" fill="#22C27A" font-size="18">&#x2699;</text>
+          <line x1="300" y1="90" x2="340" y2="90" stroke="#22C27A" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <polygon points="340,84 355,90 340,96" fill="#22C27A"/>
+          <rect x="315" y="50" width="118" height="80" rx="12" fill="rgba(34,194,122,0.08)" stroke="#22C27A" stroke-width="2"/>
+          <text x="374" y="76" text-anchor="middle" fill="#22C27A" font-size="10" font-weight="700">EMPREINTE</text>
+          <text x="374" y="94" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">a3f2...8c7b</text>
+          <text x="374" y="109" text-anchor="middle" fill="#64748B" font-size="8">64 caract&egrave;res</text>
+          <text x="374" y="122" text-anchor="middle" fill="#64748B" font-size="8">toujours uniques</text>
+          <line x1="30" y1="180" x2="430" y2="180" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+          <rect x="30" y="200" width="100" height="60" rx="8" fill="#fff" stroke="#EF4444" stroke-width="2"/>
+          <rect x="46" y="217" width="68" height="6" rx="3" fill="#E2E8F0"/>
+          <rect x="46" y="233" width="52" height="6" rx="3" fill="#FECACA"/>
+          <text x="80" y="195" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="700">1 virgule chang&eacute;e</text>
+          <line x1="145" y1="230" x2="230" y2="230" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4"/>
+          <polygon points="228,224 244,230 228,236" fill="#EF4444"/>
+          <rect x="250" y="205" width="175" height="50" rx="12" fill="rgba(239,68,68,0.08)" stroke="#EF4444" stroke-width="2"/>
+          <text x="337" y="225" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="700">EMPREINTE DIFF&Eacute;RENTE</text>
+          <text x="337" y="245" text-anchor="middle" fill="#EF4444" font-size="9" font-weight="600">9e1d...f4a2 &ne; a3f2...8c7b</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Sous-section : l'arbre -->
+    <div class="detail__grid" style="margin-bottom:56px;">
+      <div style="display:flex; justify-content:center; align-items:center;">
+        <svg class="merkle-svg" viewBox="0 0 520 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="185" y="10" width="150" height="52" rx="12" fill="#0F2D6E" class="node-pulse"/>
+          <text x="260" y="30" text-anchor="middle" fill="#22C27A" font-size="10" font-weight="700">RACINE DU JOUR</text>
+          <text x="260" y="48" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">ab12...ef56</text>
+          <line x1="230" y1="62" x2="140" y2="108" stroke="#22C27A" stroke-width="2" opacity="0.6"/>
+          <line x1="290" y1="62" x2="380" y2="108" stroke="#22C27A" stroke-width="2" opacity="0.6"/>
+          <rect x="65" y="108" width="150" height="46" rx="10" fill="#1a3f8f" class="node-pulse-delay"/>
+          <text x="140" y="128" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">Hash(H1 + H2)</text>
+          <text x="140" y="144" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c7d8...3a91</text>
+          <rect x="305" y="108" width="150" height="46" rx="10" fill="#1a3f8f" class="node-pulse-delay"/>
+          <text x="380" y="128" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">Hash(H3 + H4)</text>
+          <text x="380" y="144" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">e5f6...9b20</text>
+          <line x1="110" y1="154" x2="65" y2="200" stroke="#22C27A" stroke-width="1.5" opacity="0.4"/>
+          <line x1="170" y1="154" x2="215" y2="200" stroke="#22C27A" stroke-width="1.5" opacity="0.4"/>
+          <line x1="350" y1="154" x2="305" y2="200" stroke="#22C27A" stroke-width="1.5" opacity="0.4"/>
+          <line x1="410" y1="154" x2="455" y2="200" stroke="#22C27A" stroke-width="1.5" opacity="0.4"/>
+          <rect x="10" y="200" width="110" height="42" rx="8" fill="rgba(34,194,122,0.1)" stroke="#22C27A" stroke-width="1.5" class="node-pulse-delay2"/>
+          <text x="65" y="218" text-anchor="middle" fill="#22C27A" font-size="8" font-weight="700">H1</text>
+          <text x="65" y="234" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">a3f2...8c7b</text>
+          <rect x="160" y="200" width="110" height="42" rx="8" fill="rgba(34,194,122,0.1)" stroke="#22C27A" stroke-width="1.5" class="node-pulse-delay2"/>
+          <text x="215" y="218" text-anchor="middle" fill="#22C27A" font-size="8" font-weight="700">H2</text>
+          <text x="215" y="234" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">b4e1...2d5f</text>
+          <rect x="250" y="200" width="110" height="42" rx="8" fill="rgba(34,194,122,0.1)" stroke="#22C27A" stroke-width="1.5" class="node-pulse-delay2"/>
+          <text x="305" y="218" text-anchor="middle" fill="#22C27A" font-size="8" font-weight="700">H3</text>
+          <text x="305" y="234" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">7f3c...1a9e</text>
+          <rect x="400" y="200" width="110" height="42" rx="8" fill="rgba(34,194,122,0.1)" stroke="#22C27A" stroke-width="1.5" class="node-pulse-delay2"/>
+          <text x="455" y="218" text-anchor="middle" fill="#22C27A" font-size="8" font-weight="700">H4</text>
+          <text x="455" y="234" text-anchor="middle" fill="#0F2D6E" font-size="9" font-weight="600">d2b9...6e4c</text>
+          <line x1="65" y1="268" x2="65" y2="242" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="215" y1="268" x2="215" y2="242" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="305" y1="268" x2="305" y2="242" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="455" y1="268" x2="455" y2="242" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+          <rect x="40" y="268" width="50" height="56" rx="4" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+          <rect x="48" y="278" width="34" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="48" y="286" width="28" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="48" y="294" width="30" height="3" rx="1" fill="#E2E8F0"/>
+          <text x="65" y="340" text-anchor="middle" fill="#64748B" font-size="7">Attestation 1</text>
+          <rect x="190" y="268" width="50" height="56" rx="4" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+          <rect x="198" y="278" width="34" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="198" y="286" width="28" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="198" y="294" width="30" height="3" rx="1" fill="#E2E8F0"/>
+          <text x="215" y="340" text-anchor="middle" fill="#64748B" font-size="7">Attestation 2</text>
+          <rect x="280" y="268" width="50" height="56" rx="4" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+          <rect x="288" y="278" width="34" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="288" y="286" width="28" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="288" y="294" width="30" height="3" rx="1" fill="#E2E8F0"/>
+          <text x="305" y="340" text-anchor="middle" fill="#64748B" font-size="7">Attestation 3</text>
+          <rect x="430" y="268" width="50" height="56" rx="4" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+          <rect x="438" y="278" width="34" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="438" y="286" width="28" height="3" rx="1" fill="#E2E8F0"/>
+          <rect x="438" y="294" width="30" height="3" rx="1" fill="#E2E8F0"/>
+          <text x="455" y="340" text-anchor="middle" fill="#64748B" font-size="7">Attestation 4</text>
+          <text x="260" y="380" text-anchor="middle" fill="#94A3B8" font-size="9">Toutes les attestations du jour forment les feuilles de l'arbre.</text>
+          <text x="260" y="395" text-anchor="middle" fill="#94A3B8" font-size="9">Les empreintes remontent jusqu'&agrave; la racine unique du jour.</text>
+        </svg>
+      </div>
+      <div class="detail__text">
+        <h3 style="font-size:20px; font-weight:700; color:var(--navy); margin-bottom:16px;">Un arbre par jour</h3>
+        <p>Chaque jour, VATSeal produit des dizaines, voire des centaines d'attestations pour l'ensemble de ses clients. Chacune a son empreinte.</p>
+        <p>Chaque nuit, ces empreintes sont <strong>combin&eacute;es deux par deux</strong> pour en produire de nouvelles, qui sont elles-m&ecirc;mes combin&eacute;es, et ainsi de suite jusqu'&agrave; obtenir <strong>une empreinte unique pour la journ&eacute;e</strong> : la racine de Merkle.</p>
+        <p>Si quelqu'un modifiait une seule attestation, son empreinte changerait, ce qui modifierait toutes les empreintes au-dessus. <strong>La falsification serait imm&eacute;diatement d&eacute;tectable.</strong></p>
+        <div class="callout">
+          <p><strong>Analogie &rarr;</strong> C'est comme un cairn de montagne : si vous d&eacute;placez une pierre au milieu, toutes les pierres au-dessus bougent. Impossible de tricher discr&egrave;tement.</p>
+        </div>
+        <p style="font-size:13px; color:var(--subtle);">Concept invent&eacute; en 1979 par Ralph Merkle. M&ecirc;me technologie que Git, Bitcoin, et les syst&egrave;mes d'archivage probant.</p>
+      </div>
+    </div>
+
+    <!-- Sous-section : pourquoi GitHub -->
+    <h3 style="font-size:22px; font-weight:800; color:var(--navy); margin-bottom:24px;">Et pourquoi publier &ccedil;a sur GitHub ?</h3>
+    <div class="why-grid" style="margin-bottom:32px;">
+      <div class="why-card">
+        <div class="why-card__icon">&#127760;</div>
+        <h4>Public par d&eacute;faut</h4>
+        <p>Le d&eacute;p&ocirc;t est accessible &agrave; tous, sans compte. Un expert judiciaire, un auditeur ou l'administration fiscale peut consulter l'historique complet.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">&#128101;</div>
+        <h4>Toute modification est visible</h4>
+        <p>N'importe qui peut t&eacute;l&eacute;charger une copie du registre. Si VATSeal tentait de modifier une publication pass&eacute;e, toute personne ayant sa propre copie verrait la diff&eacute;rence.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">&#128269;</div>
+        <h4>V&eacute;rifiable sans VATSeal</h4>
+        <p>M&ecirc;me si VATSeal dispara&icirc;t, le d&eacute;p&ocirc;t GitHub reste en ligne. Vos attestations restent v&eacute;rifiables ind&eacute;finiment, sans d&eacute;pendance &agrave; notre infrastructure.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-box__grid"></div>
+      <div class="highlight-box__content">
+        <h3>Pourquoi pas une blockchain ? <span>Bonne question.</span></h3>
+        <p>Une blockchain publique offrirait des garanties similaires, mais &agrave; un co&ucirc;t disproportionn&eacute; : frais de gas, complexit&eacute; technique, empreinte carbone. Git + GPG + GitHub offre le m&ecirc;me niveau de preuve avec trois avantages :</p>
+        <p style="color: rgba(255,255,255,0.8);">&#10003; <strong style="color:#22C27A;">Gratuit et sans friction</strong> &mdash; pas de wallet, pas de gas, pas de cryptomonnaie.</p>
+        <p style="color: rgba(255,255,255,0.8);">&#10003; <strong style="color:#22C27A;">Accessible &agrave; un expert</strong> &mdash; un expert judiciaire ou un auditeur peut v&eacute;rifier l'int&eacute;grit&eacute; avec des outils standards, sans blockchain explorer ni wallet.</p>
+        <p style="color: rgba(255,255,255,0.8);">&#10003; <strong style="color:#22C27A;">Accept&eacute; par les tribunaux</strong> &mdash; Git et les signatures GPG sont des technologies &eacute;tablies, document&eacute;es, auditables.</p>
+      </div>
+    </div>
+
+    <div class="norm-badges" style="margin-top:24px;">
+      <span class="norm-badge">SHA-256 (FIPS 180-4)</span>
+      <span class="norm-badge">GPG / OpenPGP (RFC 4880)</span>
+      <span class="norm-badge">Git (Merkle DAG)</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-sep"/>
+
+<!-- ══════ 8. DÉTAIL : ARCHIVAGE WORM ══════ -->
+<section id="worm" class="detail section bg-white">
+  <div class="container">
+    <div class="detail__header">
+      <div class="detail__num">06</div>
+      <h2 class="detail__title">Archivage WORM : &eacute;crit une fois, lisible pour toujours</h2>
+    </div>
+    <div class="detail__grid">
+      <div class="detail__text">
+        <p><strong>WORM : Write Once, Read Many.</strong> &Eacute;crit une fois, lu autant de fois que n&eacute;cessaire. C'est le principe fondamental de l'archivage probant &mdash; et la raison pour laquelle une attestation VATSeal a la m&ecirc;me valeur le jour de son &eacute;mission que cinq ans plus tard.</p>
+        <p>D&egrave;s qu'une attestation est g&eacute;n&eacute;r&eacute;e, elle est verrouill&eacute;e sur un stockage configur&eacute; avec une politique de r&eacute;tention de 10&nbsp;ans. Ce verrou ne conna&icirc;t pas d'exceptions&nbsp;:</p>
+        <p>&bull; <strong>Aucune modification possible</strong> &mdash; le fichier est scell&eacute; d&egrave;s le premier octet &eacute;crit. Ni vous, ni VATSeal ne pouvez en alt&eacute;rer le contenu.<br>
+           &bull; <strong>Aucune suppression silencieuse</strong> &mdash; toute suppression (sur demande RGPD ou r&eacute;siliation) suit une proc&eacute;dure formelle, tra&ccedil;able et audit&eacute;e.<br>
+           &bull; <strong>Acc&egrave;s illimit&eacute;</strong> &mdash; t&eacute;l&eacute;chargeable en moins de 30&nbsp;secondes, &agrave; tout moment pendant la dur&eacute;e de r&eacute;tention.</p>
+        <p>En cas de contr&ocirc;le fiscal, vous produisez la preuve exactement telle qu'elle existait au moment de la transaction &mdash; bit pour bit.</p>
+        <p>C'est le m&ecirc;me standard qu'utilisent les banques pour conserver les traces d'op&eacute;rations, et les h&ocirc;pitaux pour les dossiers m&eacute;dicaux. Pas parce que c'est commode &mdash; parce que la loi l'exige, et que les preuves doivent r&eacute;sister &agrave; une contestation.</p>
+        <div class="norm-badges">
+          <span class="norm-badge">WORM</span>
+          <span class="norm-badge">R&eacute;tention 10 ans</span>
+          <span class="norm-badge">RFC 3161</span>
+          <span class="norm-badge">PAdES B-LTA</span>
+          <span class="norm-badge">Merkle Tree</span>
+        </div>
+        <div class="callout--navy callout">
+          <p><strong>Apr&egrave;s r&eacute;siliation ?</strong> Vos attestations restent archiv&eacute;es en lecture seule (5&nbsp;&euro;/mois). Elles ne sont jamais d&eacute;truites avant l'expiration de la p&eacute;riode de r&eacute;tention l&eacute;gale &mdash; sauf en cas de r&eacute;siliation de l'offre Archive.</p>
+        </div>
+      </div>
+      <div>
+        <div class="detail__box">
+          <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+            <!-- Storage container -->
+            <rect x="60" y="30" width="280" height="180" rx="16" fill="rgba(15,45,110,0.04)" stroke="#0F2D6E" stroke-width="2"/>
+            <text x="200" y="22" text-anchor="middle" fill="#0F2D6E" font-size="12" font-weight="700">STOCKAGE WORM</text>
+            <!-- Files inside -->
+            <rect x="90" y="56" width="60" height="70" rx="6" fill="#fff" stroke="#22C27A" stroke-width="1.5"/>
+            <rect x="98" y="66" width="44" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="98" y="76" width="36" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="98" y="86" width="40" height="4" rx="2" fill="#E2E8F0"/>
+            <text x="120" y="118" text-anchor="middle" fill="#22C27A" font-size="7" font-weight="700">&#128274;</text>
+            <rect x="170" y="56" width="60" height="70" rx="6" fill="#fff" stroke="#22C27A" stroke-width="1.5"/>
+            <rect x="178" y="66" width="44" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="178" y="76" width="36" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="178" y="86" width="40" height="4" rx="2" fill="#E2E8F0"/>
+            <text x="200" y="118" text-anchor="middle" fill="#22C27A" font-size="7" font-weight="700">&#128274;</text>
+            <rect x="250" y="56" width="60" height="70" rx="6" fill="#fff" stroke="#22C27A" stroke-width="1.5"/>
+            <rect x="258" y="66" width="44" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="258" y="76" width="36" height="4" rx="2" fill="#E2E8F0"/>
+            <rect x="258" y="86" width="40" height="4" rx="2" fill="#E2E8F0"/>
+            <text x="280" y="118" text-anchor="middle" fill="#22C27A" font-size="7" font-weight="700">&#128274;</text>
+            <!-- Lock strip -->
+            <rect x="80" y="145" width="240" height="44" rx="8" fill="rgba(239,68,68,0.06)" stroke="#EF4444" stroke-width="1.5"/>
+            <text x="200" y="164" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="700">&#128683; SUPPRESSION IMPOSSIBLE</text>
+            <text x="200" y="180" text-anchor="middle" fill="#EF4444" font-size="9">Verrouill&eacute; jusqu'au 01/04/2036</text>
+            <!-- Read arrow -->
+            <line x1="200" y1="218" x2="200" y2="240" stroke="#22C27A" stroke-width="2"/>
+            <polygon points="194,238 200,254 206,238" fill="#22C27A"/>
+            <text x="200" y="260" text-anchor="middle" fill="#22C27A" font-size="10" font-weight="600">&#10003; Lecture &amp; t&eacute;l&eacute;chargement : toujours autoris&eacute;s</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 9. FAQ ══════ -->
+<section id="faq" class="section bg-light">
+  <div class="container">
+    <div class="text-center mb-48">
+      <span class="pill pill--green">FAQ</span>
+      <h2 class="section-title">Questions sur la cha&icirc;ne de preuve</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-toggle" onclick="toggleFaq(this)">
+          <span>Faut-il comprendre la cryptographie pour utiliser VATSeal ?</span>
+          <span class="faq-toggle__icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">
+          Absolument pas. Les 6 couches de preuve fonctionnent en arri&egrave;re-plan, sans aucune action de votre part. Vous recevez votre attestation PDF, vous la stockez dans votre dossier de contr&ocirc;le. Les m&eacute;canismes techniques n'entrent en jeu que si quelqu'un conteste l'authenticit&eacute; d'une attestation &mdash; et dans ce cas, c'est un expert qui les v&eacute;rifie, pas vous.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-toggle" onclick="toggleFaq(this)">
+          <span>L'empreinte publi&eacute;e sur GitHub r&eacute;v&egrave;le-t-elle le contenu de mon attestation ?</span>
+          <span class="faq-toggle__icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">
+          Non. L'empreinte (hash) est &agrave; sens unique : il est math&eacute;matiquement impossible de reconstituer le document &agrave; partir de son hash. Le d&eacute;p&ocirc;t GitHub ne contient que des empreintes &mdash; aucune donn&eacute;e personnelle, aucun num&eacute;ro TVA, aucune r&eacute;f&eacute;rence de facture. Vos donn&eacute;es restent priv&eacute;es, seule la preuve d'existence est publique.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-toggle" onclick="toggleFaq(this)">
+          <span>Que se passe-t-il si VATSeal dispara&icirc;t ?</span>
+          <span class="faq-toggle__icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">
+          Chaque attestation est autoportante : le PDF contient la signature, le timestamp, la r&eacute;ponse OCSP, la cha&icirc;ne de certificats et le XML VIES en annexe. Tout est v&eacute;rifiable dans Adobe Reader sans serveur externe. Les arbres de Merkle restent sur GitHub. L'archivage WORM garantit l'acc&egrave;s pendant toute la p&eacute;riode de r&eacute;tention. Vos attestations survivront &agrave; VATSeal.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-toggle" onclick="toggleFaq(this)">
+          <span>VATSeal pourrait-il modifier une attestation apr&egrave;s coup ?</span>
+          <span class="faq-toggle__icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">
+          Chaque couche rend cela ind&eacute;pendamment d&eacute;tectable. Le PDF est sign&eacute; : toute modification casse la signature (v&eacute;rifiable dans Adobe Reader). Le timestamp est d&eacute;livr&eacute; par un tiers (l'autorit&eacute; d'horodatage eIDAS). L'empreinte est publi&eacute;e sur GitHub : toute personne ayant t&eacute;l&eacute;charg&eacute; le d&eacute;p&ocirc;t verrait la divergence. L'archive WORM interdit la suppression ou la modification du fichier. Il faudrait compromettre les 6 couches simultan&eacute;ment &mdash; y compris un tiers ind&eacute;pendant et un registre public.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-toggle" onclick="toggleFaq(this)">
+          <span>Comment v&eacute;rifier concr&egrave;tement une attestation ?</span>
+          <span class="faq-toggle__icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">
+          Le plus simple : ouvrez le PDF dans Adobe Reader et consultez le panneau de signatures. Vous verrez un bandeau vert confirmant que le document est sign&eacute; par VATSeal SAS, horodat&eacute;, et non modifi&eacute;. Pour aller plus loin, chaque attestation inclut un lien vers le commit GitHub correspondant, o&ugrave; vous pouvez retrouver son empreinte dans l'arbre de Merkle du jour.
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-toggle" onclick="toggleFaq(this)">
+          <span>C'est la m&ecirc;me technologie que Bitcoin ?</span>
+          <span class="faq-toggle__icon">+</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer__inner">
+          L'arbre de Merkle, oui &mdash; le concept est identique. Mais VATSeal n'utilise pas de blockchain, pas de cryptomonnaie, pas de minage. L'arbre de Merkle est un standard de l'informatique invent&eacute; en 1979, bien avant Bitcoin. Git (cr&eacute;&eacute; par Linus Torvalds) l'utilise aussi pour cha&icirc;ner ses commits. C'est une technologie &eacute;prouv&eacute;e, utilis&eacute;e quotidiennement par des millions de d&eacute;veloppeurs.
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 10. CTA FINAL ══════ -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="trust-cta">
+      <div class="trust-cta__grid"></div>
+      <h2>Ne nous faites pas confiance.<br><span>V&eacute;rifiez.</span></h2>
+      <p>Ouvrez le PDF dans Adobe Reader. V&eacute;rifiez la signature. V&eacute;rifiez le timestamp. Recalculez le hash. Trouvez-le sur GitHub. Chaque couche est v&eacute;rifiable ind&eacute;pendamment, avec des outils standards.</p>
+      <a href="vatseal-landing.html#pricing" class="btn-primary" style="position:relative">Tester gratuitement &mdash; 5 v&eacute;rifications offertes &rarr;</a>
+    </div>
+    <div class="legal-refs">
+      ISO 19005 (PDF/A) &middot; RFC 3161 (Horodatage qualifi&eacute;) &middot; eIDAS art. 25 &amp; 41 &middot; ETSI EN 319 142 (PAdES B-LTA) &middot; WORM &middot; R&eacute;tention 10 ans &middot; SHA-256 (FIPS 180-4) &middot; Merkle Tree &middot; GPG (RFC 4880)
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 11. FOOTER ══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg viewBox="0 0 28 36" width="24" height="30" fill="none">
+            <path d="M14 2L26 6.5C26.6 6.8 27 7.3 27 8V21C27 25 24.5 28.5 21 30.5L14 34L7 30.5C3.5 28.5 1 25 1 21V8C1 7.3 1.4 6.8 2 6.5L14 2Z" fill="#0F2D6E" stroke="#22C27A" stroke-width="1.5"/>
+            <path d="M8 18L12 22L20 14" stroke="#22C27A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span style="color:#fff; font-weight:800; font-size:24px; font-family:'Space Grotesk',sans-serif;">VAT<span style="color:#22C27A;margin-left:3px">Seal</span></span>
+        </div>
+        <p>VAT Proof as a Service. Attestations probantes pour les &eacute;changes intracommunautaires. Infrastructure 100% UE.</p>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h5>Produit</h5>
+          <a href="vatseal-landing.html">Page principale</a>
+          <a href="vatseal-landing.html#pricing">Tarifs</a>
+          <a href="#">API Documentation</a>
+          <a href="#">Changelog</a>
+        </div>
+        <div class="footer__col">
+          <h5>Preuve</h5>
+          <a href="#">Merkle Proofs (GitHub)</a>
+          <a href="vatseal-jurisprudences.html">Jurisprudences</a>
+          <a href="#">Cl&eacute; GPG publique</a>
+          <a href="#">Statut</a>
+        </div>
+        <div class="footer__col">
+          <h5>Ressources</h5>
+          <a href="#">Blog</a>
+          <a href="#">Guide BOFiP</a>
+          <a href="vatseal-landing.html#faq">FAQ g&eacute;n&eacute;rale</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>&copy; 2026 VATSeal SAS</span>
+    <span>vatseal.eu</span>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+document.querySelectorAll('.nav__link').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('.nav__links').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>

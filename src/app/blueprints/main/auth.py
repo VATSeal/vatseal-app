@@ -17,7 +17,7 @@ login_js_bundle = Bundle(
     "js/htmx-1.9.2.min.js",
     "js/auth/auth.js",
     output="compressed/js/bp_auth_packed.js",
-    filters="jsmin"
+    filters="rjsmin"
 )
 
 register_bundles([

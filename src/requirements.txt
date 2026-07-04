@@ -27,7 +27,7 @@ isort==5.13.2
 itsdangerous==2.2.0
 Jinja2==3.1.4
 jmespath==1.0.1
-jsmin==3.0.1
+rjsmin
 MarkupSafe==2.1.5
 marshmallow==3.21.3
 marshmallow-sqlalchemy==1.0.0

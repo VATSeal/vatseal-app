@@ -30,7 +30,7 @@ users_home_js_bundle = Bundle(
     "js/datatables-1.13.6.min.js",
     "js/users/users_home.js",
     output="compressed/js/bp_users_home_packed.js",
-    filters="jsmin"
+    filters="rjsmin"
 )
 
 register_bundles([
@@ -61,7 +61,7 @@ user_create_or_update_js_bundle = Bundle(
     "js/htmx-1.9.2.min.js",
     "js/users/user_create_or_update.js",
     output="compressed/js/bp_user_create_or_update_packed.js",
-    filters="jsmin"
+    filters="rjsmin"
 )
 
 register_bundles([

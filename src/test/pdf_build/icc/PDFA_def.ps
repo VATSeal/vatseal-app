@@ -1,0 +1,44 @@
+%!
+% PDFA_def.ps — Prefix file gs pour génération PDF/A-2b avec OutputIntent sRGB.
+%
+% Lu par gs AVANT le PDF source, ce fichier utilise le mécanisme pdfmark pour :
+%   1. Embarquer le profil ICC sRGB dans un stream PDF
+%   2. Créer un dict /OutputIntent avec /S /GTS_PDFA1 référençant l'ICC
+%   3. Ajouter l'OutputIntent dans le tableau /OutputIntents du Catalog
+%
+% Sans ce prefix, gs ne pose PAS d'OutputIntent conforme PDF/A — veraPDF lève
+% la règle 6.2.4.3 ("DeviceRGB sans OutputIntent RGB") et 6.6.2.1 (/Metadata
+% catalog absent).
+%
+% Référence : Ghostscript Vector Devices doc, section PDF/A output.
+
+% Chemin absolu vers le profil ICC dans l'image pdftools (bundled Dockerfile).
+/ICCProfile (/opt/pdfa/sRGB-v4.icc) def
+
+% Métadonnées document — injectées dans /Info.
+% (Le XMP stream est géré à part par gs quand -dPDFA=2 est actif.)
+[ /Title (VIES Check Attestation)
+  /Author (VATSeal / Opernia SAS)
+  /Subject (VIES Registry Check Attestation)
+  /Creator (VATSeal / Opernia SAS)
+  /Producer (VATSeal / Opernia SAS)
+  /DOCINFO pdfmark
+
+% 1. Stream embarquant le profil ICC. /N 3 pour RGB (3 composantes).
+[ /_objdef {icc_PDFA} /type /stream /OBJ pdfmark
+[ {icc_PDFA} << /N 3 /Alternate /DeviceRGB >> /PUT pdfmark
+[ {icc_PDFA} ICCProfile (r) file /PUT pdfmark
+[ {icc_PDFA} /CLOSE pdfmark
+
+% 2. Dict OutputIntent PDF/A.
+[ /_objdef {OutputIntent_PDFA} /type /dict /OBJ pdfmark
+[ {OutputIntent_PDFA} <<
+    /Type /OutputIntent
+    /S /GTS_PDFA1
+    /DestOutputProfile {icc_PDFA}
+    /OutputConditionIdentifier (sRGB)
+    /Info (sRGB IEC61966-2.1)
+  >> /PUT pdfmark
+
+% 3. Accroche l'OutputIntent au Catalog racine.
+[ {Catalog} << /OutputIntents [ {OutputIntent_PDFA} ] >> /PUT pdfmark

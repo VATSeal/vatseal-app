@@ -1,0 +1,34 @@
+# Image "pdftools" — bundle Ghostscript + MuPDF tools pour la passe PDF/A.
+#
+# Usage one-shot :
+#   docker compose run --rm pdftools gs -dPDFA=2 ... in.pdf
+#   docker compose run --rm pdftools mutool convert -O pdfa ... in.pdf out.pdf
+#
+# Pourquoi alpine : image minimale (~80 MB final), versions stables testées
+# ensemble par le mainteneur d'Alpine, pas de bloat runtime JVM/pango inutile
+# pour ce pipeline CLI. Pour du HTML → PDF on utilise WeasyPrint côté Python.
+#
+# On épingle la version d'Alpine pour que la chaîne (gs + mutool) soit
+# reproductible dev/CI/prod. Version à bumper manuellement avec validation
+# veraPDF à chaque upgrade pour détecter les régressions éventuelles.
+
+FROM alpine:3.20
+
+RUN apk add --no-cache \
+        ghostscript \
+        mupdf-tools \
+        qpdf \
+    && gs --version \
+    && mutool -v 2>&1 | head -1 \
+    && qpdf --version
+
+# Ressources pour la passe gs PDF/A-2b :
+#   - sRGB-v4.icc : profil ICC embarqué dans l'OutputIntent (règle 6.2.4.3)
+#   - PDFA_def.ps : prefix PostScript lu par gs AVANT le PDF source, qui
+#     pose OutputIntent + Metadata via pdfmarks
+# Bundler dans l'image garantit la reproductibilité (versions des assets
+# figées au build, pas de bind mount supplémentaire à gérer).
+COPY icc/sRGB-v4.icc  /opt/pdfa/sRGB-v4.icc
+COPY icc/PDFA_def.ps  /opt/pdfa/PDFA_def.ps
+
+WORKDIR /work

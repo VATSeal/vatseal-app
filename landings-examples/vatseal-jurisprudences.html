@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VATSeal — +300 décisions de justice prouvent que vous avez besoin de preuve TVA</title>
+<meta name="description" content="+300 jurisprudences françaises, 8 arrêts CJUE majeurs, des millions d'euros de redressements. La preuve par les tribunaux que la vérification TVA sans attestation opposable est un risque majeur.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2D6E;
+    --green: #22C27A;
+    --dark: #0A1628;
+    --light-bg: #F8FAFB;
+    --text: #1E293B;
+    --muted: #64748B;
+    --subtle: #94A3B8;
+    --border: #E2E8F0;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --orange: #F97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+
+  /* ── Pill badge ── */
+  .pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .pill--green { background: rgba(34,194,122,0.1); color: var(--green); }
+  .pill--red { background: rgba(239,68,68,0.1); color: var(--red); }
+  .pill--navy { background: rgba(15,45,110,0.1); color: var(--navy); }
+  .pill--amber { background: rgba(245,158,11,0.1); color: var(--amber); }
+
+  .section-title {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    color: var(--navy);
+    margin: 16px 0 12px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── Nav ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav__inner {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav__logo-text { font-size: 30px; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.5px; }
+  .nav__links { display: flex; align-items: center; gap: 28px; }
+  .nav__link {
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav__link:hover { color: var(--green); }
+  .nav__cta {
+    background: var(--green); color: #fff; padding: 10px 22px; border-radius: 8px;
+    font-size: 14px; font-weight: 700; text-decoration: none; transition: transform 0.2s;
+  }
+  .nav__cta:hover { transform: translateY(-1px); }
+
+  .nav__hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav__hamburger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
+
+  @media (max-width: 768px) {
+    .nav__links { display: none; }
+    .nav__links.open {
+      display: flex; flex-direction: column; position: absolute;
+      top: 64px; left: 0; right: 0; background: var(--dark);
+      padding: 20px 24px; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav__hamburger { display: block; }
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(165deg, var(--dark) 0%, #1a0a0a 40%, #3d0a0a 100%);
+    padding-top: 140px; padding-bottom: 100px; position: relative; overflow: hidden;
+  }
+  .hero__grid-pattern {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(239,68,68,0.04) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(239,68,68,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero__content { position: relative; max-width: 800px; }
+  .hero h1 {
+    font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; color: #fff;
+    line-height: 1.12; margin: 20px 0 0; letter-spacing: -1.5px;
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero h1 .green { color: var(--green); }
+  .hero__sub {
+    font-size: 18px; color: rgba(255,255,255,0.6); line-height: 1.7;
+    margin: 24px 0 36px; max-width: 620px;
+  }
+  .hero__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: #fff; padding: 16px 36px; border-radius: 10px;
+    font-size: 16px; font-weight: 700; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px; box-shadow: 0 4px 24px rgba(34,194,122,0.25);
+    transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(34,194,122,0.35); }
+  .btn-ghost {
+    border: 2px solid rgba(255,255,255,0.2); color: #fff; padding: 16px 32px;
+    border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none;
+    transition: border-color 0.2s; background: none;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); }
+
+  /* ── Stat counter row ── */
+  .stats-row {
+    display: flex; gap: 0; margin-top: 60px;
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+    overflow: hidden; background: rgba(255,255,255,0.03);
+  }
+  .stat-item {
+    flex: 1; padding: 24px 20px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item__num {
+    font-size: clamp(24px, 3vw, 36px); font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .stat-item__num--red { color: var(--red); }
+  .stat-item__num--amber { color: var(--amber); }
+  .stat-item__num--green { color: var(--green); }
+  .stat-item__label {
+    font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+  }
+
+  /* ── Emblematic cases ── */
+  .case-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;
+  }
+  .case-card {
+    background: #fff; border-radius: 16px; padding: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .case-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .case-card__header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .case-card__badge {
+    display: inline-block; padding: 3px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .badge--redress { background: rgba(239,68,68,0.1); color: var(--red); }
+  .badge--cjue { background: rgba(15,45,110,0.1); color: var(--navy); }
+  .badge--fraude { background: rgba(245,158,11,0.1); color: var(--amber); }
+  .badge--rejet { background: rgba(249,115,22,0.1); color: var(--orange); }
+  .case-card__ref {
+    font-size: 11px; color: var(--subtle); font-weight: 500;
+  }
+  .case-card__amount {
+    font-size: 28px; font-weight: 800; color: var(--red);
+    font-family: 'Space Grotesk', sans-serif; margin-bottom: 4px;
+  }
+  .case-card__parties {
+    font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px;
+  }
+  .case-card__desc {
+    font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 16px;
+  }
+  .case-card__lesson {
+    padding: 12px 16px; background: rgba(239,68,68,0.04); border-radius: 8px;
+    font-size: 13px; color: #64748B; line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .case-card__lesson strong { color: var(--red); font-weight: 700; }
+  .case-card__fix {
+    padding: 12px 16px; background: rgba(34,194,122,0.06); border-radius: 8px;
+    font-size: 13px; color: #475569; line-height: 1.5;
+  }
+  .case-card__fix strong { color: var(--green); font-weight: 700; }
+  .case-card__link {
+    display: inline-block; margin-top: 12px; font-size: 12px;
+    color: var(--navy); text-decoration: none; font-weight: 600;
+    opacity: 0.6; transition: opacity 0.2s;
+  }
+  .case-card__link:hover { opacity: 1; }
+
+  /* ── CJUE timeline ── */
+  .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+  .timeline::before {
+    content: ''; position: absolute; left: 28px; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(to bottom, var(--navy), var(--green));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative; padding-left: 72px; margin-bottom: 36px;
+  }
+  .timeline-item__dot {
+    position: absolute; left: 16px; top: 4px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--navy); border: 3px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-item__dot--key {
+    background: var(--green); border-color: var(--navy);
+    width: 32px; height: 32px; left: 14px;
+  }
+  .timeline-item__year {
+    font-size: 13px; font-weight: 800; color: var(--green);
+    font-family: 'Space Grotesk', sans-serif; margin-bottom: 4px;
+  }
+  .timeline-item__title {
+    font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px;
+  }
+  .timeline-item__desc {
+    font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 8px;
+  }
+  .timeline-item__impact {
+    display: inline-block; padding: 4px 12px; border-radius: 6px;
+    font-size: 12px; font-weight: 700;
+  }
+  .impact--fondateur { background: rgba(15,45,110,0.1); color: var(--navy); }
+  .impact--renforcement { background: rgba(245,158,11,0.1); color: var(--amber); }
+  .impact--condition { background: rgba(239,68,68,0.1); color: var(--red); }
+
+  /* ── Arguments grid ── */
+  .args-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;
+  }
+  .arg-card {
+    background: #fff; border-radius: 16px; padding: 28px;
+    border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .arg-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .arg-card__num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), #1a3f8f);
+    color: var(--green); font-size: 16px; font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif; margin-bottom: 12px;
+  }
+  .arg-card h4 {
+    font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .arg-card__legal {
+    font-size: 12px; color: var(--subtle); margin-bottom: 10px;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .arg-card__juris {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
+  .arg-card__juris-tag {
+    display: inline-block; padding: 3px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+    background: rgba(15,45,110,0.06); color: var(--navy);
+  }
+  .arg-card p {
+    font-size: 14px; color: var(--muted); line-height: 1.6;
+  }
+  .arg-card__pitch {
+    margin-top: 12px; padding: 12px 16px; background: rgba(34,194,122,0.06);
+    border-radius: 8px;
+    font-size: 13px; color: #475569; line-height: 1.5;
+  }
+  .arg-card__pitch strong { color: var(--green); }
+
+  /* ── Verdict matrix ── */
+  .verdict-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .verdict-table th {
+    background: var(--navy); color: #fff; padding: 16px 20px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; text-align: left;
+  }
+  .verdict-table td {
+    padding: 14px 20px; font-size: 14px; border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+  .verdict-table tr:last-child td { border-bottom: none; }
+  .verdict-table tr:hover td { background: var(--light-bg); }
+  .verdict-table .col-year { width: 80px; font-weight: 700; color: var(--navy); font-family: 'Space Grotesk', sans-serif; }
+  .verdict-table .col-court { color: var(--subtle); font-size: 13px; }
+  .verdict-table .col-case { font-weight: 600; color: var(--navy); }
+  .verdict-table .col-outcome { font-weight: 700; }
+  .outcome--red { color: var(--red); }
+  .outcome--amber { color: var(--amber); }
+  .outcome--green { color: #16a34a; }
+
+  /* ── Big quote / callout ── */
+  .callout {
+    background: linear-gradient(135deg, var(--dark), var(--navy));
+    border-radius: 20px; padding: 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .callout__grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(34,194,122,0.03) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(34,194,122,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .callout__content { position: relative; }
+  .callout blockquote {
+    font-size: clamp(18px, 2.5vw, 24px); font-weight: 600; color: #fff;
+    line-height: 1.5; max-width: 700px; margin: 0 auto 12px;
+    font-style: italic;
+  }
+  .callout cite {
+    font-size: 14px; color: rgba(255,255,255,0.4); font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ── Summary counter ── */
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+    margin-bottom: 48px;
+  }
+  .summary-card {
+    background: #fff; border-radius: 14px; padding: 24px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .summary-card__num {
+    font-size: 40px; font-weight: 800; font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 4px;
+  }
+  .summary-card__num--red { color: var(--red); }
+  .summary-card__num--navy { color: var(--navy); }
+  .summary-card__num--amber { color: var(--amber); }
+  .summary-card__label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+  /* ── CTA final ── */
+  .trust-cta {
+    background: linear-gradient(135deg, var(--dark), var(--navy));
+    border-radius: 24px; padding: 56px 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .trust-cta__grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(34,194,122,0.03) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(34,194,122,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .trust-cta h2 {
+    font-size: clamp(24px, 3vw, 36px); font-weight: 800; color: #fff;
+    margin-bottom: 16px; position: relative;
+  }
+  .trust-cta h2 span { color: var(--green); }
+  .trust-cta p {
+    font-size: 17px; color: rgba(255,255,255,0.6); max-width: 640px;
+    margin: 0 auto 32px; line-height: 1.7; position: relative;
+  }
+
+  /* Mid CTA */
+  .mid-cta {
+    text-align: center; padding: 40px 0;
+  }
+
+  /* ── Legal refs ── */
+  .legal-refs {
+    text-align: center; margin-top: 40px; padding: 20px;
+    background: var(--light-bg); border-radius: 12px;
+    font-size: 12px; color: var(--subtle); line-height: 1.8;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--dark); padding: 48px 0 32px;
+    border-top: 2px solid rgba(34,194,122,0.1);
+  }
+  .footer__inner {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer__brand { display: flex; align-items: center; gap: 10px; }
+  .footer__brand span { color: #fff; font-weight: 800; font-size: 24px; font-family: 'Space Grotesk', sans-serif; }
+  .footer__links { display: flex; gap: 24px; }
+  .footer__links a {
+    color: rgba(255,255,255,0.4); font-size: 14px; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer__links a:hover { color: var(--green); }
+  .footer__bottom {
+    max-width: 1140px; margin: 24px auto 0; padding: 16px 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px; color: rgba(255,255,255,0.2); text-align: center;
+  }
+
+  /* ── Utility ── */
+  .text-center { text-align: center; }
+  .mb-56 { margin-bottom: 56px; }
+  .mb-48 { margin-bottom: 48px; }
+  .mb-32 { margin-bottom: 32px; }
+  .bg-light { background: var(--light-bg); }
+  .bg-white { background: #fff; }
+  html { scroll-behavior: smooth; }
+
+  /* ── FR jurisprudence table ── */
+  .juris-table-wrap {
+    overflow-x: auto; border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  /* ── Responsive filter tabs ── */
+  .filter-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px;
+  }
+  .filter-tab {
+    padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    border: 2px solid var(--border); background: #fff; color: var(--muted);
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .filter-tab:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  @media (max-width: 600px) {
+    .hero { padding-top: 100px; padding-bottom: 60px; }
+    .stats-row { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .stat-item:last-child { border-bottom: none; }
+    .case-grid { grid-template-columns: 1fr; }
+    .args-grid { grid-template-columns: 1fr; }
+    .trust-cta { padding: 40px 24px; }
+    .timeline::before { left: 16px; }
+    .timeline-item { padding-left: 52px; }
+    .timeline-item__dot { left: 4px; }
+    .timeline-item__dot--key { left: 2px; }
+    .callout { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="vatseal-landing.html" class="nav__logo">
+      <svg viewBox="0 0 28 36" width="28" height="36" fill="none">
+        <path d="M14 2L26 6.5C26.6 6.8 27 7.3 27 8V21C27 25 24.5 28.5 21 30.5L14 34L7 30.5C3.5 28.5 1 25 1 21V8C1 7.3 1.4 6.8 2 6.5L14 2Z" fill="#0F2D6E" stroke="#22C27A" stroke-width="1.5"/>
+        <path d="M8 18L12 22L20 14" stroke="#22C27A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav__logo-text">VAT<span style="color:#22C27A;margin-left:3px">Seal</span></span>
+    </a>
+    <button class="nav__hamburger" onclick="document.querySelector('.nav__links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__links">
+      <a href="#cas" class="nav__link">Cas réels</a>
+      <a href="#cjue" class="nav__link">Jurisprudence CJUE</a>
+      <a href="#arguments" class="nav__link">8 arguments</a>
+      <a href="#toutes" class="nav__link">+300 décisions</a>
+      <a href="vatseal-landing.html#pricing" class="nav__cta">Essai gratuit</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ 1. HERO ══════ -->
+<section class="hero">
+  <div class="hero__grid-pattern"></div>
+  <div class="container">
+    <div class="hero__content">
+      <span class="pill pill--red">Dossier jurisprudence</span>
+      <h1>+300 décisions de justice.<br>Un seul constat :<br><span class="red">sans preuve, vous payez.</span></h1>
+      <p class="hero__sub">Conseil d'État, Cours administratives d'appel, Cour de cassation, CJUE. 20 ans de jurisprudence convergent vers la même conclusion : toute opération intracommunautaire (biens ou services) sans attestation TVA opposable est un risque majeur. <strong style="color:var(--green)">VATSeal est la réponse.</strong></p>
+      <div class="hero__actions">
+        <a href="#cas" class="btn-primary">Voir les cas réels &darr;</a>
+        <a href="vatseal-landing.html" class="btn-ghost">Découvrir VATSeal</a>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-item__num stat-item__num--red">50 Md&euro;</div>
+        <div class="stat-item__label">Fraude TVA intracom / an (UE)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__num stat-item__num--red">40%</div>
+        <div class="stat-item__label">Majoration manquement délibéré</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__num stat-item__num--amber">+300</div>
+        <div class="stat-item__label">Décisions FR sur l'art. 262 ter</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__num stat-item__num--green">0</div>
+        <div class="stat-item__label">Redressement avec preuve VATSeal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 2. CAS EMBLEMATIQUES ══════ -->
+<section id="cas" class="section bg-light">
+  <div class="container">
+    <div class="text-center mb-56">
+      <span class="pill pill--red">Cas réels</span>
+      <h2 class="section-title">6 affaires réelles, des millions d'euros perdus</h2>
+      <p class="section-sub">Un florilège parmi les +300 décisions que nous avons recensées sur Légifrance (et il en existe encore davantage). Chaque cas est documenté et sourcé. Les montants sont réels. Les conséquences aussi.</p>
+    </div>
+
+    <div class="case-grid">
+
+      <!-- Cas 1: Fauba France — arrêt fondateur -->
+      <div class="case-card">
+        <div class="case-card__header">
+          <span class="case-card__badge badge--cjue">Arrêt fondateur</span>
+          <span class="case-card__ref">Conseil d'État &middot; 27/07/2005 &middot; n&deg;273619</span>
+        </div>
+        <div class="case-card__amount">Présomption renversée</div>
+        <div class="case-card__parties">Sté Fauba France</div>
+        <p class="case-card__desc">Fauba France, négociant en matériel électronique, exporte vers l'Italie, le Luxembourg, le Portugal et le UK. Les acquéreurs avaient des numéros TVA valides mais <strong>n'avaient aucune activité réelle</strong>. Le Conseil d'État pose le principe : la présomption d'exonération est <strong>une présomption simple</strong>, réfutable.</p>
+        <div class="case-card__lesson"><strong>Enseignement :</strong> ARRÊT FONDATEUR. La détention d'un numéro TVA valide ne suffit pas. L'administration peut prouver l'absence d'activité réelle des acquéreurs pour renverser la présomption.</div>
+        <div class="case-card__fix"><strong>Avec VATSeal &rarr;</strong> Vérification VIES en temps réel + archivage probant à chaque transaction. L'entreprise prouve sa diligence raisonnable de manière irréfutable.</div>
+        <a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000008161360" target="_blank" rel="noopener" class="case-card__link">Lire la décision sur Légifrance &rarr;</a>
+      </div>
+
+      <!-- Cas 2: Palanchon — n° TVA invalide -->
+      <div class="case-card">
+        <div class="case-card__header">
+          <span class="case-card__badge badge--redress">Redressement</span>
+          <span class="case-card__ref">Conseil d'État &middot; 01/07/2009 &middot; n&deg;295689</span>
+        </div>
+        <div class="case-card__amount">N&deg; TVA invalide</div>
+        <div class="case-card__parties">SARL Alain Palanchon</div>
+        <p class="case-card__desc">Éleveur bourguignon exportant des bovins vers l'Espagne. Le numéro TVA intracommunautaire de l'acquéreur espagnol était <strong>invalide</strong>, la société n'était pas enregistrée au registre du commerce espagnol. Le CE introduit le test &laquo; ne pouvait ignorer &raquo; en droit français.</p>
+        <div class="case-card__lesson"><strong>Enseignement :</strong> ARRÊT CLÉ. Introduction du test &laquo; savait ou ne pouvait ignorer &raquo; en droit français (inspiré de la CJUE Teleos). Un numéro TVA invalide = signal d'alerte majeur.</div>
+        <div class="case-card__fix"><strong>Avec VATSeal &rarr;</strong> Détection instantanée du numéro TVA invalide. L'entreprise aurait été alertée AVANT de facturer, évitant 15 ans de contentieux.</div>
+        <a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000020829704" target="_blank" rel="noopener" class="case-card__link">Lire la décision sur Légifrance &rarr;</a>
+      </div>
+
+      <!-- Cas 3: Gondrand — favorable, preuve probante -->
+      <div class="case-card">
+        <div class="case-card__header">
+          <span class="case-card__badge badge--redress" style="background:rgba(34,194,122,0.1);color:#16a34a;">Favorable (596 K&euro; sauvés)</span>
+          <span class="case-card__ref">Cour de cassation &middot; 10/02/2015 &middot; n&deg;12-28.770</span>
+        </div>
+        <div class="case-card__amount" style="color: #16a34a;">596 328 &euro; récupérés</div>
+        <div class="case-card__parties">SFT Gondrand frères</div>
+        <p class="case-card__desc">Gondrand, commissionnaire en douanes, importe sous régime 42 (import + LIC). L'administration conteste l'exonération pour absence de cachet sur 3 CMR sur 10. La Cour de cassation rejette : <strong>les justificatifs d'expédition + le numéro TVA valide suffisent</strong> à fonder la présomption.</p>
+        <div class="case-card__lesson"><strong>Enseignement :</strong> ARRÊT MAJEUR. La Cour de cassation consacre la présomption : justificatifs + n&deg; TVA valide = protection du vendeur. L'administration doit PROUVER l'absence de livraison.</div>
+        <div class="case-card__fix"><strong>Avec VATSeal &rarr;</strong> La preuve que le n&deg; TVA était valide AU MOMENT de la transaction est automatique et incontestable. C'est exactement ce que la Cour de cassation demande.</div>
+        <a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000030239945" target="_blank" rel="noopener" class="case-card__link">Lire la décision sur Légifrance &rarr;</a>
+      </div>
+
+      <!-- Cas 4: RM Trading — protecteur même sans n° TVA -->
+      <div class="case-card">
+        <div class="case-card__header">
+          <span class="case-card__badge badge--redress" style="background:rgba(34,194,122,0.1);color:#16a34a;">Décharge totale (274 K&euro;)</span>
+          <span class="case-card__ref">CAA Douai &middot; 18/03/2021 &middot; n&deg;19DA00319</span>
+        </div>
+        <div class="case-card__amount" style="color: #16a34a;">274 226 &euro; récupérés</div>
+        <div class="case-card__parties">SARL RM Trading</div>
+        <p class="case-card__desc">RM Trading vend des boissons alcoolisées à un acquéreur <strong>sans numéro TVA intracommunautaire</strong>. L'administration redresse. La CAA Douai annule : l'absence de n&deg; TVA <strong>ne justifie pas à elle seule</strong> la perte d'exonération, en l'absence d'indice de fraude.</p>
+        <div class="case-card__lesson"><strong>Enseignement :</strong> ARRÊT PROTECTEUR. La bonne foi prime. Mais attention : cet arrêt est antérieur aux Quick Fixes 2020 qui font du n&deg; TVA valide une condition de fond.</div>
+        <div class="case-card__fix"><strong>Avec VATSeal &rarr;</strong> La vérification systématique du statut TVA est documentée pour chaque transaction. VATSeal trace la diligence exercée, quel que soit le résultat de la vérification.</div>
+        <a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000043309966" target="_blank" rel="noopener" class="case-card__link">Lire la décision sur Légifrance &rarr;</a>
+      </div>
+
+      <!-- Cas 5: Véhicules d'occasion — fraude carrousel + 40% -->
+      <div class="case-card">
+        <div class="case-card__header">
+          <span class="case-card__badge badge--redress">Redressement + 40%</span>
+          <span class="case-card__ref">CAA Versailles &middot; 16/10/2025 &middot; n&deg;23VE01534</span>
+        </div>
+        <div class="case-card__amount">56 véhicules + 40% majorations</div>
+        <div class="case-card__parties">Sté de véhicules d'occasion</div>
+        <p class="case-card__desc">56 véhicules vendus via un circuit frauduleux de type carrousel. Documents formellement corrects, mais l'administration prouve que le fournisseur <strong>savait ou aurait dû savoir</strong> qu'il participait à une fraude. Majoration 40% confirmée.</p>
+        <div class="case-card__lesson"><strong>Enseignement :</strong> Post-Quick Fixes. Même avec des documents en règle, la participation consciente à un schéma frauduleux prive de l'exonération. Secteur automobile VO particulièrement scruté.</div>
+        <div class="case-card__fix"><strong>Avec VATSeal &rarr;</strong> Vérification VIES automatique + détection des signaux d'alerte (sociétés récentes, volumes atypiques). La preuve de diligence aurait rendu le 40% de majoration intenable.</div>
+        <a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000052400070" target="_blank" rel="noopener" class="case-card__link">Lire la décision sur Légifrance &rarr;</a>
+      </div>
+
+      <!-- Cas 6: Fauba France II — 20 ans de contentieux, 18.8 M€ -->
+      <div class="case-card">
+        <div class="case-card__header">
+          <span class="case-card__badge badge--fraude">20 ans de contentieux</span>
+          <span class="case-card__ref">Conseil d'État &middot; 16/04/2019 &middot; n&deg;423643</span>
+        </div>
+        <div class="case-card__amount">18,8 M&euro; de demande indemnitaire</div>
+        <div class="case-card__parties">Sté Fauba France (responsabilité de l'État)</div>
+        <p class="case-card__desc">Fauba France revient 20 ans après pour demander <strong>18,8 millions d'euros</strong> d'indemnité à l'État pour violation du droit UE. Le CE rejette. La saga Fauba France illustre le <strong>coût faramineux des litiges TVA intracom</strong>.</p>
+        <div class="case-card__lesson"><strong>Enseignement :</strong> Un contentieux TVA intracom dure en moyenne 5 à 15 ans. Fauba : 20 ans (1998-2019). Coût en avocats, experts, préjudice d'exploitation : disproportionné par rapport à la TVA initiale.</div>
+        <div class="case-card__fix"><strong>Avec VATSeal &rarr;</strong> À partir de 29&euro;/mois de preuves solides dès l'origine vs 20 ans de contentieux et 18,8 M&euro; de demande indemnitaire. Le calcul est vite fait.</div>
+        <a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000038384741" target="_blank" rel="noopener" class="case-card__link">Lire la décision sur Légifrance &rarr;</a>
+      </div>
+
+    </div>
+
+    <div class="mid-cta">
+      <p style="font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 20px;">VATSeal, c'est à partir de 29&euro;/mois. Un redressement coûte des dizaines de milliers d'euros.</p>
+      <a href="vatseal-landing.html#pricing" class="btn-primary">Ne soyez pas le prochain cas &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 3. CITATION CJUE ══════ -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="callout">
+      <div class="callout__grid"></div>
+      <div class="callout__content">
+        <blockquote>&laquo; L'exonération TVA peut être refusée si l'opérateur savait ou aurait dû savoir qu'il participait à une opération frauduleuse. &raquo;</blockquote>
+        <cite>CJUE, Kittel et Recolta Recycling, C-439/04 et C-440/04 &mdash; 6 juillet 2006</cite>
+        <p style="color: rgba(255,255,255,0.5); font-size: 15px; max-width: 600px; margin: 20px auto 0; line-height: 1.6;">
+          Le test &laquo; savait ou aurait dû savoir &raquo; est devenu le standard européen. <strong style="color: var(--green);">Comment prouver qu'on ne savait pas ? En montrant qu'on a vérifié systématiquement.</strong> VATSeal est cette preuve.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 4. FRISE CJUE ══════ -->
+<section id="cjue" class="section bg-light">
+  <div class="container">
+    <div class="text-center mb-56">
+      <span class="pill pill--navy">Jurisprudence européenne</span>
+      <h2 class="section-title">20 ans d'arrêts CJUE : la tendance est claire</h2>
+      <p class="section-sub">La Cour de justice de l'UE a construit un édifice jurisprudentiel cohérent. Chaque arrêt renforce les obligations de diligence du vendeur.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot timeline-item__dot--key"></div>
+        <div class="timeline-item__year">2006 &mdash; Optigen (C-354/03)</div>
+        <div class="timeline-item__title">Protection du maillon innocent dans une chaîne frauduleuse</div>
+        <p class="timeline-item__desc">Les opérations ne perdent pas leur caractère de livraison taxable au seul motif qu'une fraude existe ailleurs dans la chaîne. Mais il faut prouver son innocence.</p>
+        <span class="timeline-item__impact impact--fondateur">Arrêt fondateur</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot timeline-item__dot--key"></div>
+        <div class="timeline-item__year">2006 &mdash; Kittel (C-439/04)</div>
+        <div class="timeline-item__title">Le test &laquo; savait ou aurait dû savoir &raquo;</div>
+        <p class="timeline-item__desc">L'exonération/déduction TVA peut être refusée si l'opérateur &laquo; savait ou aurait dû savoir &raquo; qu'il participait à une fraude. Devient le standard européen.</p>
+        <span class="timeline-item__impact impact--fondateur">Arrêt fondateur &mdash; Standard européen</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2007 &mdash; Teleos (C-409/04)</div>
+        <div class="timeline-item__title">Protection du vendeur de bonne foi documentée</div>
+        <p class="timeline-item__desc">Le vendeur qui a pris &laquo; toutes les mesures raisonnables &raquo; ne peut se voir refuser l'exonération, même si les documents de transport s'avèrent faux. La preuve du transport est libre.</p>
+        <span class="timeline-item__impact impact--fondateur">Arrêt fondateur &mdash; Diligence raisonnable</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2007 &mdash; Collee (C-146/05)</div>
+        <div class="timeline-item__title">Primauté du fond sur la forme</div>
+        <p class="timeline-item__desc">L'exonération doit être accordée dès que les conditions matérielles sont satisfaites, même si certaines formalités n'ont pas été respectées.</p>
+        <span class="timeline-item__impact impact--renforcement">Renforcement</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2008 &mdash; Netto Supermarkt (C-271/06)</div>
+        <div class="timeline-item__title">Bonne foi documentée = protection, même pour les exportations</div>
+        <p class="timeline-item__desc">Extension de la protection Teleos aux exportations. Le fournisseur de bonne foi est protégé même si l'exonération était objectivement injustifiée.</p>
+        <span class="timeline-item__impact impact--renforcement">Extension Teleos</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot timeline-item__dot--key"></div>
+        <div class="timeline-item__year">2010 &mdash; R. (C-285/09) &mdash; Grande Chambre</div>
+        <div class="timeline-item__title">L'exonération n'est pas un droit absolu</div>
+        <p class="timeline-item__desc">Un État peut refuser l'exonération même si la livraison a réellement eu lieu, lorsque le vendeur a dissimulé l'identité du véritable acquéreur.</p>
+        <span class="timeline-item__impact impact--condition">Durcissement</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2012 &mdash; Mahageben (C-80/11)</div>
+        <div class="timeline-item__title">Proportionnalité des diligences exigées</div>
+        <p class="timeline-item__desc">Les mesures raisonnablement exigibles dépendent des circonstances. Plus il y a de signaux d'alerte, plus les vérifications doivent être poussées.</p>
+        <span class="timeline-item__impact impact--renforcement">Standard de diligence</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2012 &mdash; Mecsek-Gabona (C-273/11)</div>
+        <div class="timeline-item__title">Charge de la preuve sur l'administration</div>
+        <p class="timeline-item__desc">L'administration doit prouver que le vendeur &laquo; savait ou aurait dû savoir &raquo;. Mais le vendeur qui a vérifié systématiquement rend cette preuve quasi impossible.</p>
+        <span class="timeline-item__impact impact--renforcement">Renforcement protection</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot timeline-item__dot--key"></div>
+        <div class="timeline-item__year">2014 &mdash; Italmoda (C-131/13) &mdash; Grande Chambre</div>
+        <div class="timeline-item__title">La connaissance de fraude dans un autre État suffit</div>
+        <p class="timeline-item__desc">L'exonération peut être refusée même si la législation nationale est respectée, dès lors que l'assujetti SAVAIT qu'une fraude était commise dans un autre État membre.</p>
+        <span class="timeline-item__impact impact--condition">Durcissement majeur</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2016 &mdash; Plockl (C-24/15)</div>
+        <div class="timeline-item__title">Le numéro TVA est une exigence formelle, pas substantielle</div>
+        <p class="timeline-item__desc">Un État ne peut pas refuser automatiquement l'exonération pour le seul défaut de numéro TVA si les conditions matérielles sont remplies. Mais en pratique, son absence déclenche un contrôle.</p>
+        <span class="timeline-item__impact impact--renforcement">Distinction forme / fond</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2017 &mdash; Euro Tyre BV (C-21/16)</div>
+        <div class="timeline-item__title">Un n&deg; TVA désactivé après coup ne peut pas être reproché au vendeur</div>
+        <p class="timeline-item__desc">L'exonération ne peut pas être refusée au seul motif que le n&deg; TVA de l'acquéreur a été désactivé rétroactivement par l'État membre, si le numéro était valide au moment de la transaction.</p>
+        <span class="timeline-item__impact impact--renforcement">Protection du vendeur diligent</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot"></div>
+        <div class="timeline-item__year">2018 &mdash; Enteco Baltic (C-108/17)</div>
+        <div class="timeline-item__title">Les États ne peuvent pas ajouter de conditions supplémentaires</div>
+        <p class="timeline-item__desc">Les États membres ne peuvent pas imposer des conditions supplémentaires à l'exonération au-delà de celles prévues par la Directive. La vérification doit être proportionnée.</p>
+        <span class="timeline-item__impact impact--renforcement">Proportionnalité</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot timeline-item__dot--key"></div>
+        <div class="timeline-item__year">2020 &mdash; Quick Fixes (Directive 2018/1910/CE)</div>
+        <div class="timeline-item__title">Le numéro TVA valide devient condition DE FOND</div>
+        <p class="timeline-item__desc">Depuis le 1er janvier 2020, la communication d'un numéro TVA valide est une condition de fond de l'exonération. Plus seulement une formalité. Sans preuve, pas d'exonération.</p>
+        <span class="timeline-item__impact impact--condition">Condition légale contraignante</span>
+      </div>
+
+    </div>
+
+    <div class="callout" style="margin-top: 48px;">
+      <div class="callout__grid"></div>
+      <div class="callout__content">
+        <p style="color: rgba(255,255,255,0.7); font-size: 16px; max-width: 640px; margin: 0 auto; line-height: 1.7;">
+          <strong style="color: var(--green);">La conclusion est limpide :</strong> la CJUE protège les opérateurs de bonne foi qui ont pris des mesures raisonnables, que ce soit pour des biens ou des services. Elle sanctionne ceux qui n'ont rien fait. <strong style="color: #fff;">VATSeal est la mesure raisonnable par excellence</strong> : vérification automatique, preuve horodatée, archivage inaltérable.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 5. LES 8 ARGUMENTS ══════ -->
+<section id="arguments" class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-56">
+      <span class="pill pill--green">Argumentaire juridique</span>
+      <h2 class="section-title">8 arguments juridiques, +300 décisions à l'appui</h2>
+      <p class="section-sub">Chaque argument est adossé à des textes de loi et à de la jurisprudence réelle. Biens et services intracommunautaires sont concernés. Pas des promesses marketing &mdash; des faits juridiques.</p>
+    </div>
+
+    <div class="args-grid">
+
+      <!-- Arg 1 -->
+      <div class="arg-card">
+        <div class="arg-card__num">1</div>
+        <h4>L'obligation de vérification du numéro TVA s'applique à toute opération intracommunautaire</h4>
+        <div class="arg-card__legal">Art. 262 ter CGI &middot; Art. 259 B CGI (services) &middot; Directive 2006/112/CE art. 138 &amp; 196</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CE Fauba France 2005</span>
+          <span class="arg-card__juris-tag">CE Palanchon 2009</span>
+          <span class="arg-card__juris-tag">Cass. Gondrand 2015</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> Automatise la vérification VIES et génère une preuve horodatée. Sans cela, l'entreprise s'expose à un rappel TVA sur l'intégralité de ses opérations intracommunautaires (biens et services).</div>
+      </div>
+
+      <!-- Arg 2 -->
+      <div class="arg-card">
+        <div class="arg-card__num">2</div>
+        <h4>La preuve de diligence doit être constituée AU MOMENT de la transaction</h4>
+        <div class="arg-card__legal">Art. 262 ter CGI &middot; Jurisprudence constante CE/CAA</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CJUE Teleos 2007</span>
+          <span class="arg-card__juris-tag">CJUE Euro Tyre 2017</span>
+          <span class="arg-card__juris-tag">CAA Versailles 2025</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> Attestation PDF signée, hashée et horodatée A CHAQUE TRANSACTION. Pas de reconstitution a posteriori possible.</div>
+      </div>
+
+      <!-- Arg 3 -->
+      <div class="arg-card">
+        <div class="arg-card__num">3</div>
+        <h4>Le standard &laquo; savait ou aurait dû savoir &raquo; (Kittel) exige des vérifications proactives</h4>
+        <div class="arg-card__legal">Directive 2006/112/CE &middot; Jurisprudence CJUE</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CJUE Kittel 2006</span>
+          <span class="arg-card__juris-tag">CJUE Mahageben 2012</span>
+          <span class="arg-card__juris-tag">CJUE Mecsek-Gabona 2012</span>
+          <span class="arg-card__juris-tag">CJUE Italmoda 2014</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> LA réponse au test Kittel. Comment prouver qu'on ne savait pas ? En montrant qu'on a vérifié systématiquement. Preuve irréfutable de bonne foi.</div>
+      </div>
+
+      <!-- Arg 4 -->
+      <div class="arg-card">
+        <div class="arg-card__num">4</div>
+        <h4>Les majorations de 40% pour manquement délibéré peuvent être évitées</h4>
+        <div class="arg-card__legal">Art. 1729 CGI &middot; Jurisprudence CAA</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CAA Versailles VO 2025</span>
+          <span class="arg-card__juris-tag">CE 02/05/2018 n&deg;404161</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> Processus de vérification systématique prouvé. L'administration ne peut pas prouver le caractère &laquo; délibéré &raquo; du manquement. Le CE a d'ailleurs censuré les majorations automatiques en 2018.</div>
+      </div>
+
+      <!-- Arg 5 -->
+      <div class="arg-card">
+        <div class="arg-card__num">5</div>
+        <h4>Les conditions formelles ne sont pas que cosmétiques</h4>
+        <div class="arg-card__legal">Art. 262 ter CGI &middot; Art. 289 B CGI &middot; CJUE</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CE 06/03/2014 n&deg;362827</span>
+          <span class="arg-card__juris-tag">CJUE Plockl 2016</span>
+          <span class="arg-card__juris-tag">CJUE Senatex 2016</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> Même si la CJUE distingue forme et fond, en pratique l'absence de formalités déclenche les contrôles. VATSeal sécurise automatiquement toutes les formalités. Zéro risque d'oubli.</div>
+      </div>
+
+      <!-- Arg 6 -->
+      <div class="arg-card">
+        <div class="arg-card__num">6</div>
+        <h4>L'archivage probant est indispensable en cas de contrôle fiscal</h4>
+        <div class="arg-card__legal">Art. L. 102 B LPF (conservation 6 ans) &middot; BOFiP</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">Toutes CAA rejet preuves tardives</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> Archivage WORM avec traçabilité complète, hash cryptographique et Merkle Tree publié sur GitHub. Preuve d'intégrité et d'antériorité incontestable.</div>
+      </div>
+
+      <!-- Arg 7 -->
+      <div class="arg-card">
+        <div class="arg-card__num">7</div>
+        <h4>La bonne foi documentée protège le vendeur (Teleos)</h4>
+        <div class="arg-card__legal">Directive 2006/112/CE art. 138 &middot; CJUE</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CJUE Teleos 2007</span>
+          <span class="arg-card__juris-tag">CJUE Netto Supermarkt 2008</span>
+          <span class="arg-card__juris-tag">CJUE Optigen 2006</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> Transforme la bonne foi subjective en preuve objective. Chaque vérification est tracée, horodatée et archivée de manière inaltérable.</div>
+      </div>
+
+      <!-- Arg 8 -->
+      <div class="arg-card">
+        <div class="arg-card__num">8</div>
+        <h4>Les PME sont les plus vulnérables aux redressements</h4>
+        <div class="arg-card__legal">Statistiques DGFiP &middot; Jurisprudences CAA</div>
+        <div class="arg-card__juris">
+          <span class="arg-card__juris-tag">CE Palanchon (éleveur)</span>
+          <span class="arg-card__juris-tag">RM Trading (négoce)</span>
+          <span class="arg-card__juris-tag">CAA Versailles VO 2025</span>
+        </div>
+        <div class="arg-card__pitch"><strong>VATSeal &rarr;</strong> À partir de 29&euro;/mois. C'est une assurance contre des redressements de dizaines, voire centaines de milliers d'euros. ROI immédiat dès la première vérification.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 6. TABLEAU COMPLET DES 23 DECISIONS FR ══════ -->
+<section id="toutes" class="section bg-light">
+  <div class="container">
+    <div class="text-center mb-56">
+      <span class="pill pill--red">Base complète</span>
+      <h2 class="section-title">+300 décisions françaises recensées, même tendance</h2>
+      <p class="section-sub">Conseil d'État, Cours administratives d'appel, Cour de cassation. 2003-2026. Nous en avons indexé 257 en détail par juridiction, et extrait les 14 plus significatives ci-dessous. <strong>Les +300 sont consultables sur <a href="https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query=%22262+ter%22&searchType=ALL&fonds=CETAT&fonds=JURI&typePagination=DEFAULT&pageSize=10&page=1&tab_selection=all#all" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">Légifrance</a></strong> — et il en existe encore davantage.</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-card__num summary-card__num--red" style="font-size:28px;">+300 décisions sur 23 ans</div>
+        <div class="summary-card__label">Recensées sur <a href="https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query=%22262+ter%22&searchType=ALL&fonds=CETAT&fonds=JURI&typePagination=DEFAULT&pageSize=10&page=1&tab_selection=all#all" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">Légifrance</a></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card__num summary-card__num--navy" style="font-size:22px;">239 CAA · 5 CE · 13 Cass.</div>
+        <div class="summary-card__label">257 indexées en détail par juridiction</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card__num summary-card__num--amber">14</div>
+        <div class="summary-card__label">Analysées ci-dessous</div>
+      </div>
+    </div>
+
+    <div class="juris-table-wrap">
+      <table class="verdict-table">
+        <thead>
+          <tr>
+            <th>Année</th>
+            <th>Juridiction</th>
+            <th>Affaire</th>
+            <th>Enseignement clé</th>
+            <th>Issue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-year">2005</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000008161360" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">Fauba France, n&deg;273619</a></td>
+            <td>ARRÊT FONDATEUR : un numéro TVA valide ne suffit pas</td>
+            <td class="col-outcome outcome--red">Rejet partiel</td>
+          </tr>
+          <tr>
+            <td class="col-year">2009</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000020829704" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">Palanchon, n&deg;295689</a></td>
+            <td>Test &laquo; ne pouvait ignorer &raquo; &mdash; n&deg; TVA invalide = signal d'alerte</td>
+            <td class="col-outcome outcome--red">Conditions rappelées</td>
+          </tr>
+          <tr>
+            <td class="col-year">2011</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/search/all?query=%22312290%22&tab_selection=all" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">CE, n&deg;312290</a></td>
+            <td>Confirmation Fauba : absence d'activité réelle = perte exonération</td>
+            <td class="col-outcome outcome--red">Confirmation</td>
+          </tr>
+          <tr>
+            <td class="col-year">2012</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000026508753" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">CE, n&deg;330760</a></td>
+            <td>Jurisprudence constante sur l'activité réelle</td>
+            <td class="col-outcome outcome--red">Confirmation</td>
+          </tr>
+          <tr>
+            <td class="col-year">2014</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000028704259" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">CE, n&deg;362827</a></td>
+            <td>L'absence de formalités sert de preuve à charge</td>
+            <td class="col-outcome outcome--red">Défavorable</td>
+          </tr>
+          <tr>
+            <td class="col-year">2015</td>
+            <td class="col-court">Cour de cassation</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000030239945" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">Gondrand, n&deg;12-28.770</a></td>
+            <td>Justificatifs + n&deg; TVA valide = présomption protectrice</td>
+            <td class="col-outcome outcome--green">Favorable (596 K&euro;)</td>
+          </tr>
+          <tr>
+            <td class="col-year">2018</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000036878881" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">CE, n&deg;404161</a></td>
+            <td>Pas de majorations automatiques sans preuve d'intention</td>
+            <td class="col-outcome outcome--amber">Majorations censurées</td>
+          </tr>
+          <tr>
+            <td class="col-year">2019</td>
+            <td class="col-court">Conseil d'État</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000038384741" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">Fauba France II, n&deg;423643</a></td>
+            <td>20 ans de contentieux, 18,8 M&euro; de demande indemnitaire</td>
+            <td class="col-outcome outcome--red">Rejet indemnitaire</td>
+          </tr>
+          <tr>
+            <td class="col-year">2020</td>
+            <td class="col-court">CAA Douai</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000041457710" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">18DA01453</a></td>
+            <td>Documents commerciaux seuls ne suffisent pas toujours</td>
+            <td class="col-outcome outcome--red">Confirmation redress.</td>
+          </tr>
+          <tr>
+            <td class="col-year">2021</td>
+            <td class="col-court">CAA Douai</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000043309966" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">RM Trading, 19DA00319</a></td>
+            <td>Décharge totale : bonne foi documentée protège le vendeur</td>
+            <td class="col-outcome outcome--green">Favorable (274 K&euro;)</td>
+          </tr>
+          <tr>
+            <td class="col-year">2021</td>
+            <td class="col-court">CAA Lyon</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000043671447" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">Régime 42, 19LY02280</a></td>
+            <td>Le régime 42 (import + livraison intracom) mêmes preuves</td>
+            <td class="col-outcome outcome--red">Défavorable</td>
+          </tr>
+          <tr>
+            <td class="col-year">2021</td>
+            <td class="col-court">CAA Douai</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000043671490" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">19DA01092</a></td>
+            <td>Ligne dure confirmée de la CAA Douai</td>
+            <td class="col-outcome outcome--red">Confirmation redress.</td>
+          </tr>
+          <tr>
+            <td class="col-year">2025</td>
+            <td class="col-court">CAA Paris</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000051228760" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">23PA05126</a></td>
+            <td>Attention aux périodes de transition Brexit</td>
+            <td class="col-outcome outcome--red">Défavorable</td>
+          </tr>
+          <tr>
+            <td class="col-year">2025</td>
+            <td class="col-court">CAA Versailles</td>
+            <td class="col-case"><a href="https://www.legifrance.gouv.fr/ceta/id/CETATEXT000052400070" target="_blank" rel="noopener" style="color:var(--navy);text-decoration:underline;">Safety Car, 23VE01534</a></td>
+            <td>Absence de contrôle substance = manquement délibéré (40%)</td>
+            <td class="col-outcome outcome--red">Rejet + 40%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legal-refs" style="margin-top: 32px;">
+      <strong>Sources :</strong> <a href="https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query=%22262+ter%22&searchType=ALL&fonds=CETAT&fonds=JURI&typePagination=DEFAULT&pageSize=10&page=1&tab_selection=all#all" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">Légifrance (décisions intégrales)</a> &middot; EUR-Lex &middot; CURIA<br>
+      <strong>Textes de référence :</strong> CGI art. 262 ter I &middot; BOI-TVA-CHAMP-30-20-10 &middot; Directive 2006/112/CE art. 138 &middot; Directive 2018/1910/CE (Quick Fixes) &middot; eIDAS art. 25 &amp; 41 &middot; Art. 1729 CGI (majorations) &middot; Art. L.102 B LPF (conservation)
+    </div>
+
+    <div style="text-align:center; margin-top:32px;">
+      <p style="font-size:14px; color:var(--red); font-weight:700;">Sur +300 décisions françaises recensées sur Légifrance, la grande majorité est défavorable au contribuable.</p>
+      <p style="font-size:14px; color:var(--muted); margin-top:8px;">Les 14 décisions ci-dessus ne sont qu'un florilège. Nous en avons indexé 257 en détail, et <a href="https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query=%22262+ter%22&searchType=ALL&fonds=CETAT&fonds=JURI&typePagination=DEFAULT&pageSize=10&page=1&tab_selection=all#all" target="_blank" rel="noopener" style="color:var(--navy); text-decoration:underline;">Légifrance en référence +300</a> — vérifiez par vous-même.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ 7. CTA FINAL ══════ -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="trust-cta">
+      <div class="trust-cta__grid"></div>
+      <h2 style="position:relative;">+300 décisions de justice.<br>Un seul outil pour <span>ne jamais y figurer.</span></h2>
+      <p style="position:relative;">À partir de 29&euro;/mois d'attestations probantes vs des dizaines de milliers d'euros de redressement. +300 décisions françaises et 8 arrêts CJUE majeurs disent la même chose : <strong style="color:var(--green)">la preuve de diligence est votre meilleure protection.</strong></p>
+      <div style="position:relative; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="vatseal-landing.html#pricing" class="btn-primary">Protéger mes prochaines factures &rarr;</a>
+        <a href="vatseal-landing.html" class="btn-ghost">Découvrir VATSeal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <svg viewBox="0 0 28 36" width="24" height="30" fill="none">
+        <path d="M14 2L26 6.5C26.6 6.8 27 7.3 27 8V21C27 25 24.5 28.5 21 30.5L14 34L7 30.5C3.5 28.5 1 25 1 21V8C1 7.3 1.4 6.8 2 6.5L14 2Z" fill="#0F2D6E" stroke="#22C27A" stroke-width="1.5"/>
+        <path d="M8 18L12 22L20 14" stroke="#22C27A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>VAT<span style="color:#22C27A;margin-left:3px">Seal</span></span>
+    </div>
+    <div class="footer__links">
+      <a href="vatseal-landing.html">Accueil</a>
+      <a href="vatseal-landing.html#pricing">Tarifs</a>
+      <a href="vatseal-landing.html#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    &copy; 2026 VATSeal SAS &mdash; vatseal.eu &mdash; Toutes les décisions citées sont publiques et consultables sur Légifrance et EUR-Lex.
+  </div>
+</footer>
+
+<!-- ══════ SCRIPTS ══════ -->
+<script>
+// Close mobile menu on link click
+document.querySelectorAll('.nav__link').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('.nav__links').classList.remove('open');
+  });
+});
+
+// Smooth counter animation on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.case-card, .arg-card, .timeline-item').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>

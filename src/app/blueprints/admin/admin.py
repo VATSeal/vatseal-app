@@ -36,7 +36,7 @@ register_bundles([
             "js/datatables-custom-extensions.js",
             "js/global_history.js",
             output="compressed/js/bp_global_history_packed.js",
-            filters="jsmin"
+            filters="rjsmin"
         )
     )
 ])

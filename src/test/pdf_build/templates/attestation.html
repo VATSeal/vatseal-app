@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Attestation de vérification VIES — VS-2026-0001</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="header-left">
+      <div class="brand">
+        <img class="logo" src="../img/vatseal-logo.svg" alt="VATSeal">
+        <span class="brand-name">VAT<span class="brand-accent">Seal</span></span>
+      </div>
+      <div class="brand-tagline">Vérification de TVA intracommunautaire</div>
+    </div>
+    <img class="header-qr" src="../img/qr-verif.svg" alt="QR de vérification">
+
+  </header>
+
+  <h1 class="doc-title">Attestation de vérification VIES</h1>
+  <p class="doc-uid">
+    <img class="icon-key" src="../img/key-heroicons.svg" alt="">
+
+    <a href="https://vatseal.eu/v/7c9e6ab3-4f2d-4c1a-9e8b-2f5a6d8c3b19"><span>7c9e6ab3-4f2d-4c1a-9e8b-2f5a6d8c3b19</span></a>
+  </p>
+  <p class="doc-intro">
+    VATSeal atteste avoir consulté le service VIES de la Commission européenne pour le compte du demandeur
+    et conservé la preuve cryptographique de la réponse ci-dessous.
+  </p>
+
+  <section class="block">
+    <h2>Demandeur</h2>
+    <dl class="fields">
+      <dt>Dénomination</dt><dd>KERN &amp; LIGA SAS</dd>
+      <dt>Numéro de TVA</dt><dd class="vat">FR 88 898942255</dd>
+      <dt>Adresse</dt><dd>12 rue des Entrepreneurs, 75015 Paris, France</dd>
+    </dl>
+  </section>
+
+  <section class="block">
+    <h2>Tiers vérifié</h2>
+    <dl class="fields">
+      <dt>Dénomination</dt><dd class="strong">NV Anheuser-Busch InBev</dd>
+      <dt>Numéro de TVA</dt><dd class="vat">BE 0417 497 106</dd>
+      <dt>Adresse</dt><dd>Brouwerijplein 1, 3000 Leuven, Belgique</dd>
+    </dl>
+  </section>
+
+  <section class="block result">
+    <div class="block-title-row">
+      <h2>Résultat de la consultation</h2>
+      <span class="result-ts">le 18/04/2026 à 15:32 CEST</span>
+    </div>
+    <div class="result-row">
+      <span class="badge badge-valid">
+        N° TVA intracom valide
+        <svg class="icon-check" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#22C27A" fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5z"/>
+        </svg>
+      </span>
+    </div>
+    <dl class="fields">
+      <dt>Request Identifier VIES</dt><dd class="mono">WAPIAAAAZ2hOGYbO</dd>
+      <dt>Demandeur consulté</dt><dd class="vat">FR 88 898942255</dd>
+      <dt>Réponse serveur VIES</dt><dd>valid = true</dd>
+    </dl>
+  </section>
+
+  <footer class="page-footer">
+    <div class="footer-legal">
+      Document PDF/A-2b archivable, horodaté par une autorité qualifiée eIDAS
+      (PAdES-B-LT, RFC 3161) — la signature embarquée permet de vérifier
+      l'intégrité, l'horodatage qualifié et la validité long terme (LTV) de
+      cette attestation émise par VATSeal.
+    </div>
+    <div class="footer-brand"><a href="https://vatseal.eu">vatseal.eu</a></div>
+  </footer>
+
+
+  <section class="exchange">
+    <h2 class="exchange-h1">Annexe — Échange HTTP avec VIES</h2>
+    <p class="exchange-intro">
+      Trace brute de la consultation réalisée auprès du service VIES de la
+      Commission européenne, conservée intégralement pour permettre le contrôle
+      a posteriori de l'intégrité de la vérification.
+    </p>
+
+    <dl class="fields exchange-meta">
+      <dt>Hôte VIES</dt><dd class="mono">ec.europa.eu (147.67.34.30:443)</dd>
+      <dt>Session TLS</dt><dd class="mono">TLSv1.3 — TLS_AES_128_GCM_SHA256</dd>
+      <dt>Horloge serveur</dt><dd class="mono">Sat, 18 Apr 2026 15:32:01 GMT</dd>
+    </dl>
+
+    <h3 class="exchange-title req">Requête sortante</h3>
+    <pre class="http-log">&gt; POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number
+&gt; User-Agent: VATSeal/0.1 (+https://vatseal.eu)
+&gt; Accept-Encoding: gzip, deflate, br
+&gt; Accept: application/json
+&gt; Connection: keep-alive
+&gt; Content-Length: 116
+&gt; Content-Type: application/json
+&gt;
+{"countryCode": "BE", "vatNumber": "0417497106", "requesterMemberStateCode": "FR", "requesterNumber": "88898942255"}</pre>
+
+    <h3 class="exchange-title resp">Réponse entrante</h3>
+    <pre class="http-log">&lt; HTTP/1.1 200 OK
+&lt; Cache-Control: no-store
+&lt; Date: Sat, 18 Apr 2026 15:32:01 GMT
+&lt; Transfer-Encoding: chunked
+&lt; Content-Type: application/json
+&lt; Server: Europa
+&lt; Connection: keep-alive
+&lt; Content-Encoding: gzip
+&lt;
+{
+  "countryCode" : "BE",
+  "vatNumber" : "0417497106",
+  "requestDate" : "2026-04-18T15:32:01.256Z",
+  "valid" : true,
+  "requestIdentifier" : "WAPIAAAAZ2hOGYbO",
+  "name" : "NV Anheuser-Busch InBev",
+  "address" : "Brouwerijplein 1\n3000 Leuven",
+  "traderName" : "---",
+  "traderStreet" : "---",
+  "traderPostalCode" : "---",
+  "traderCity" : "---",
+  "traderCompanyType" : "---",
+  "traderNameMatch" : "NOT_PROCESSED",
+  "traderStreetMatch" : "NOT_PROCESSED",
+  "traderPostalCodeMatch" : "NOT_PROCESSED",
+  "traderCityMatch" : "NOT_PROCESSED",
+  "traderCompanyTypeMatch" : "NOT_PROCESSED"
+}</pre>
+  </section>
+
+</body>
+</html>

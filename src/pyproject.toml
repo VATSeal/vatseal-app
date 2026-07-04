@@ -7,7 +7,7 @@ dependencies = [
     "flask-sqlalchemy",
     "flask-mail",
     "click",
-    "jsmin",
+    "rjsmin",
     "cssmin",
     "flask-assets",
     "flask_caching",
@@ -24,6 +24,30 @@ dependencies = [
     "pylint",
     "gunicorn",
     "htmlmin"
+]
+
+[project.optional-dependencies]
+# Chaîne PDF/A-2b + signature RFC 3161 (cf. src/test/pdf_build/ et src/test/tsa/).
+# À installer via `pip install -e .[pdf]` pour dev local du pipeline
+# d'attestation, ou en prod dans le worker qui génère les PDF.
+pdf = [
+    "weasyprint",          # HTML → PDF/A-2b (BSD-3)
+    "pikepdf",             # wrapper libqpdf, /Info + XMP + full rewrite (MPL-2)
+    "fonttools",           # fix hmtx vs /W pour PDF/A 6.2.11.5 (MIT)
+    "pyhanko",             # signature PAdES-B-LT + DocTimeStamp (MIT)
+    "segno",               # QR code SVG natif, zero-dep (BSD)
+    # Deps runtime OPTIONNELLES utilisées quand présentes :
+    "brotli",              # décompression fonts WOFF2 côté WeasyPrint (MIT)
+    "uharfbuzz",           # shaping text layout WeasyPrint (Apache-2)
+    "zopfli",              # compression fonts WeasyPrint output (Apache-2)
+    "signxml",             # support XMLDSig pyHanko (Apache-2, utilisé par eutl/)
+]
+
+# Outils de dev hors code produit.
+# `pip-licenses` est utilisé pour régénérer NOTICES.md à la racine du repo
+# (cf. "Analyse des licences" dans src/test/pdf_build/README.md).
+dev = [
+    "pip-licenses",
 ]
 
 [build-system]

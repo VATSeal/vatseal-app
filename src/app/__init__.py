@@ -403,7 +403,7 @@ def register_common_bundles():
                 "js/common_error_function.js",
                 "js/common_ui_handlers.js",
                 output="compressed/js/_common_packed.js",
-                filters="jsmin"
+                filters="rjsmin"
             )
         ),
         (

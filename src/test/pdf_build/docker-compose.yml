@@ -1,0 +1,65 @@
+# veraPDF REST API — validation PDF/A-2b locale pour tests VATSeal
+#
+# veraPDF est le validateur de référence ISO 19005 (PDF/A). On le fait tourner
+# en container pour avoir une chaîne de validation reproductible sans dépendre
+# d'un JRE sur la machine, et on appelle /api/validate/2b pour matérialiser
+# les findings après chaque itération WeasyPrint → gs → mutool.
+#
+# Usage :
+#   cd src/test/pdf_build && docker compose up -d
+#
+# Endpoints :
+#   http://localhost:8080/swagger         — doc interactive
+#   http://localhost:8080/api/profiles    — liste des profils supportés
+#   POST http://localhost:8080/api/validate/2b   — multipart file=@<pdf>
+#
+# Exemple curl :
+#   curl -s -F "file=@test/output/latest.pdf" \
+#        http://localhost:8080/api/validate/2b | jq '.report.jobs[0].validationResult'
+
+services:
+
+  # ─────────────────────────────────────────────────────────────────────
+  # veraPDF REST API — validateur PDF/A (JVM, long-running).
+  # On le garde up en permanence via `docker compose up -d` pour éviter
+  # les ~30s de cold start JVM entre chaque validation.
+  # ─────────────────────────────────────────────────────────────────────
+  verapdf:
+    image: verapdf/rest:latest
+    container_name: vatseal-verapdf
+    restart: unless-stopped
+    ports:
+      # 8080 : API REST + web UI + Swagger
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      # /api/info renvoie 200 dès que le service est prêt à valider.
+      # start_period large car démarrage JVM + chargement des profils PDF/A.
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/info >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # ─────────────────────────────────────────────────────────────────────
+  # pdftools — Ghostscript + MuPDF tools en image alpine custom.
+  # Service one-shot, invoqué à la demande :
+  #     docker compose run --rm pdftools gs -dPDFA=2 ... /work/in.pdf
+  #     docker compose run --rm pdftools mutool convert -O pdfa ...
+  #
+  # Le bind mount ../output:/work expose les PDF produits par WeasyPrint
+  # au container — pas besoin de copier les fichiers dedans.
+  # ─────────────────────────────────────────────────────────────────────
+  pdftools:
+    build:
+      # Context = pdf_build/ (self-contained). Le Dockerfile COPY les
+      # ressources depuis ./icc/ (ICC profile + PDFA_def.ps).
+      context: .
+      dockerfile: Dockerfile.pdftools
+    image: vatseal-pdftools:latest
+    volumes:
+      - ../output:/work
+    working_dir: /work
+    # (../output reste en dehors de pdf_build — c'est le répertoire partagé
+    # où WeasyPrint écrit et d'où gs/qpdf lisent ; volontairement hors module.)
+    # Pas de container_name ni restart : chaque invocation `docker compose run`
+    # crée un container éphémère supprimé à la fin (grâce à --rm).
